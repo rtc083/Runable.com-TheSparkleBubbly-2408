@@ -11,6 +11,7 @@
     "dev:mobile": "cd packages/mobile && bunx expo start --port $(bun --print \"require('../../__ports.cjs').mobile\")",
     "build": "turbo build",
     "build:web": "cd packages/web && bunx vite build",
+    "deploy": "cd packages/web && npx wrangler deploy",
     "start": "pm2 startOrRestart ecosystem.config.cjs --update-env",
     "stop": "pm2 delete web-app 2>/dev/null || true",
     "kill:port": "bun run internal:kill-port",
