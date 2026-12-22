@@ -7,6 +7,7 @@ The root package commands are the external contract:
 - `bun run dev` starts the web app.
 - `bun run dev:desktop` and `bun run dev:mobile` start platform clients.
 - `bun run build` builds every package.
+- `bun run deploy` deploys the web app with Wrangler from `packages/web`.
 - `bun run start` starts or restarts the production server.
 - `bun run stop` stops the production server.
 - `bun run lint` and `bun run typecheck` validate the project.
