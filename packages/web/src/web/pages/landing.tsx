@@ -743,6 +743,18 @@ export default function Landing() {
             </a>
           </div>
         </div>
+        <div className="footer-map">
+          <p className="eyebrow">FIND US</p>
+          <div className="footer-map-frame">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.2975884518355!2d18.67679907537421!3d-33.95918987319222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc4fa02a89041f%3A0x3d057cf56de5fd43!2sThe%20Sparkle%20Bubbly!5e0!3m2!1sen!2sza!4v1798146873587!5m2!1sen!2sza"
+              title="Map of The Sparkle Bubbly, 6 Pike Close, Hagley, Cape Town"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </div>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} The Sparkle Bubbly. Celebrate beautifully. Sip inclusively.
