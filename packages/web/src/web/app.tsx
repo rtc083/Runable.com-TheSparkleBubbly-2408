@@ -2,6 +2,7 @@ import { Route, Switch } from "wouter";
 import Index from "./pages/index";
 import { Provider } from "./components/provider";
 import { AgentFeedback } from "@runablehq/website-runtime";
+import "./footer-map.css";
 
 function App() {
   return (
