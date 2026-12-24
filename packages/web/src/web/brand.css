@@ -91,7 +91,7 @@ button {
 }
 button:disabled {
   opacity: 0.5;
-  cursor: wait;
+  cursor: not-allowed;
 }
 h1,
 h2,
@@ -146,9 +146,9 @@ svg {
 }
 .eyebrow {
   font:
-    500 10px/1.6 Poppins,
+    500 11px/1.6 Poppins,
     sans-serif;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 .button {
@@ -157,7 +157,7 @@ svg {
   justify-content: space-between;
   gap: 28px;
   padding: 16px 22px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.025em;
   min-height: 50px;
   line-height: 1.4;
@@ -184,7 +184,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
   border-bottom: 1px solid #bb9d85;
   padding-bottom: 7px;
 }
@@ -212,13 +212,13 @@ svg {
   text-align: center;
   padding: 9px 20px;
   background: #efe1d5;
-  font-size: 9px;
-  letter-spacing: 0.07em;
+  font-size: 11px;
+  letter-spacing: 0.06em;
 }
 .announcement span {
   margin-left: 15px;
-  font-size: 8px;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  letter-spacing: 0.13em;
 }
 .site-header {
   max-width: 1440px;
@@ -236,7 +236,7 @@ svg {
   align-items: center;
   gap: 31px;
   width: 39%;
-  font-size: 10px;
+  font-size: 12px;
 }
 .nav-right {
   justify-content: flex-end;
@@ -294,7 +294,7 @@ svg {
   text-align: center;
 }
 .hero-heading .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
 }
 .hero h1 {
   font-size: clamp(65px, 7.9vw, 114px);
@@ -307,14 +307,14 @@ svg {
   align-items: center;
   margin: 0 0 23px;
   padding: 0 3px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .hero-caption a {
   display: flex;
   gap: 9px;
   align-items: center;
   letter-spacing: 0.13em;
-  font-size: 8px;
+  font-size: 10px;
 }
 .hero-stage {
   position: relative;
@@ -341,7 +341,7 @@ svg {
   padding-bottom: 15px;
 }
 .stage-number {
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 0.11em;
   display: block;
   margin-bottom: 42px;
@@ -352,13 +352,13 @@ svg {
   letter-spacing: -0.04em;
 }
 .hero-stage-copy > p {
-  font-size: 11px;
-  max-width: 260px;
+  font-size: 13px;
+  max-width: 285px;
   margin: 24px 0 31px;
-  line-height: 1.85;
+  line-height: 1.8;
 }
 .hero-stage-copy .button {
-  font-size: 10px;
+  font-size: 12px;
   padding: 15px 19px;
   gap: 24px;
 }
@@ -443,7 +443,7 @@ svg {
   z-index: 3;
 }
 .hero-seal {
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.13em;
   line-height: 2.1;
   display: flex;
@@ -463,8 +463,8 @@ svg {
   line-height: 1;
 }
 .hero-detail p {
-  font-size: 7px;
-  letter-spacing: 0.13em;
+  font-size: 10px;
+  letter-spacing: 0.12em;
   line-height: 1.9;
 }
 .hero-detail > a {
@@ -481,8 +481,8 @@ svg {
   position: absolute;
   bottom: 24px;
   left: 53px;
-  font-size: 7px;
-  letter-spacing: 0.17em;
+  font-size: 9px;
+  letter-spacing: 0.16em;
 }
 .benefit-strip {
   display: flex;
@@ -490,7 +490,7 @@ svg {
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
   padding: 24px 3px;
-  font-size: 9px;
+  font-size: 12px;
 }
 .benefit-strip > span {
   display: flex;
@@ -530,8 +530,8 @@ svg {
   flex: 1;
 }
 .story-bottom p {
-  font-size: 11px;
-  line-height: 1.95;
+  font-size: 14px;
+  line-height: 1.85;
   margin-bottom: 18px;
 }
 .story-bottom .text-link {
@@ -551,7 +551,7 @@ svg {
   color: #a97d5c;
 }
 .collection-note {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.85;
 }
 .collection-toolbar {
@@ -560,7 +560,7 @@ svg {
   align-items: center;
   border-top: 1px solid var(--border);
   padding: 22px 0;
-  font-size: 9px;
+  font-size: 11px;
 }
 .filters {
   display: flex;
@@ -570,7 +570,7 @@ svg {
   padding: 8px 17px;
   border: 1px solid transparent;
   line-height: 1.4;
-  font-size: 9px;
+  font-size: 11px;
 }
 .filters .active {
   border-color: #8e7766;
@@ -635,13 +635,13 @@ svg {
   position: absolute;
   top: 16px;
   left: 18px;
-  font-size: 9px;
+  font-size: 11px;
 }
 .product-type {
   position: absolute;
   top: 20px;
   right: 15px;
-  font-size: 6px;
+  font-size: 8px;
   letter-spacing: 0.1em;
 }
 .view-product {
@@ -649,7 +649,7 @@ svg {
   bottom: 14px;
   left: 18px;
   right: 18px;
-  font-size: 8px;
+  font-size: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -665,11 +665,11 @@ svg {
   padding-top: 21px;
 }
 .product-info .eyebrow {
-  font-size: 8px;
-  letter-spacing: 0.13em;
+  font-size: 10px;
+  letter-spacing: 0.12em;
 }
 .product-info h3 {
-  font: 30px/1.1 Cormorant;
+  font: 32px/1.1 Cormorant;
   margin: 7px 0;
 }
 .product-info h3 button {
@@ -677,29 +677,32 @@ svg {
   padding: 0;
   text-align: left;
 }
+.product-info h3 button:hover {
+  color: #8c5c39;
+}
 .product-size {
-  font-size: 9px;
-  color: #786b63;
+  font-size: 11px;
+  color: #77685f;
 }
 .product-purchase {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-top: 20px;
-  font-size: 13px;
+  font-size: 15px;
   padding-bottom: 13px;
   border-bottom: 1px solid var(--border);
 }
 .product-purchase small {
-  font-size: 8px;
-  color: #786b63;
+  font-size: 10px;
+  color: #77685f;
   margin-left: 3px;
 }
 .product-purchase button {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: 11px;
   padding: 4px 0;
 }
 .product-purchase button:hover {
@@ -713,11 +716,11 @@ svg {
   align-items: center;
 }
 .collection-footnote p {
-  font-size: 8px;
+  font-size: 11px;
   color: #756960;
 }
 .collection-footnote .text-link {
-  font-size: 9px;
+  font-size: 11px;
 }
 .occasion {
   display: grid;
@@ -754,7 +757,7 @@ svg {
   align-items: center;
   justify-content: space-between;
   color: white;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   z-index: 1;
 }
@@ -767,9 +770,9 @@ svg {
   margin: 22px 0 24px;
 }
 .occasion-copy > p:not(.eyebrow) {
-  font-size: 11px;
-  max-width: 380px;
-  line-height: 1.9;
+  font-size: 14px;
+  max-width: 410px;
+  line-height: 1.85;
 }
 .occasion-list {
   margin: 34px 0;
@@ -785,15 +788,15 @@ svg {
   border-bottom: 1px solid var(--border);
 }
 .occasion-list > a > span {
-  font-size: 8px;
+  font-size: 10px;
   align-self: flex-start;
   margin-top: 7px;
 }
 .occasion-list h3 {
-  font: 26px/1.3 Cormorant;
+  font: 27px/1.3 Cormorant;
 }
 .occasion-list p {
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 4px;
 }
 .occasion-list > a > svg {
@@ -820,7 +823,7 @@ svg {
   margin-bottom: 30px;
 }
 .quote-band .button {
-  font-size: 10px;
+  font-size: 12px;
 }
 .faq {
   display: grid;
@@ -834,8 +837,8 @@ svg {
   margin: 22px 0 25px;
 }
 .faq > div > p:not(.eyebrow) {
-  font-size: 11px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 1.85;
   margin-bottom: 24px;
 }
 .faq-list details {
@@ -850,15 +853,18 @@ svg {
   align-items: center;
   gap: 17px;
   padding: 26px 0;
-  font-size: 11px;
+  font-size: 14px;
   cursor: pointer;
   line-height: 1.5;
+}
+.faq-list summary:hover {
+  color: #8c5c39;
 }
 .faq-list summary::-webkit-details-marker {
   display: none;
 }
 .faq-number {
-  font-size: 8px;
+  font-size: 10px;
   color: #846f5e;
 }
 .faq-list summary > svg {
@@ -870,8 +876,8 @@ svg {
 }
 .faq-list details > p {
   padding: 0 35px 25px;
-  font-size: 11px;
-  line-height: 1.9;
+  font-size: 14px;
+  line-height: 1.85;
 }
 .newsletter {
   background: #f0e3d9;
@@ -887,11 +893,11 @@ svg {
   margin: 17px 0 19px;
 }
 .newsletter > div > p:last-child {
-  font-size: 10px;
-  line-height: 1.95;
+  font-size: 13px;
+  line-height: 1.9;
 }
 .newsletter-form > label:first-child {
-  font-size: 10px;
+  font-size: 12px;
 }
 .email-row {
   display: flex;
@@ -904,7 +910,15 @@ svg {
   border: 0;
   background: transparent;
   outline-offset: 0;
-  font-size: 13px;
+  font-size: 14px;
+}
+.email-row input::placeholder,
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #9a8b82;
+}
+.email-row:focus-within {
+  border-color: #5a4a42;
 }
 .email-row button {
   padding: 12px 6px 12px 20px;
@@ -913,7 +927,7 @@ svg {
   display: flex;
   align-items: flex-start;
   gap: 9px;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.6;
 }
 .consent input {
@@ -924,7 +938,7 @@ svg {
   flex-shrink: 0;
 }
 .privacy-link {
-  font-size: 8px;
+  font-size: 10px;
   text-decoration: underline;
   text-underline-offset: 3px;
   padding: 0;
@@ -932,7 +946,7 @@ svg {
 }
 .form-success,
 .form-error {
-  font-size: 10px;
+  font-size: 12px;
   margin-top: 15px;
   display: flex;
   align-items: center;
@@ -957,9 +971,9 @@ svg {
   margin: 20px 0 25px;
 }
 .contact-copy > p:not(.eyebrow) {
-  font-size: 11px;
-  line-height: 1.9;
-  max-width: 390px;
+  font-size: 14px;
+  line-height: 1.85;
+  max-width: 410px;
 }
 .contact-copy > .button {
   margin-top: 27px;
@@ -969,12 +983,13 @@ svg {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 10px;
+  font-size: 12px;
   margin: 16px 0;
-  line-height: 1.9;
+  line-height: 1.8;
 }
 .contact-copy > small {
-  font-size: 8px;
+  font-size: 10px;
+  color: #756960;
 }
 .contact-form {
   padding-top: 8px;
@@ -986,7 +1001,7 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .contact-form input:not([type="checkbox"]),
 .contact-form select,
@@ -995,9 +1010,15 @@ svg {
   border-bottom: 1px solid #c8b5a4;
   background: transparent;
   padding: 12px 0;
-  font-size: 11px;
+  font-size: 13px;
   border-radius: 0;
   width: 100%;
+  transition: border-color 0.2s;
+}
+.contact-form input:not([type="checkbox"]):focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: #5a4a42;
 }
 .contact-form textarea {
   resize: vertical;
@@ -1016,8 +1037,9 @@ svg {
   align-self: flex-start;
 }
 .contact-form > small {
-  font-size: 8px;
+  font-size: 10px;
   margin-top: -10px;
+  color: #756960;
 }
 .contact-form .form-success {
   display: block;
@@ -1039,7 +1061,7 @@ svg {
 }
 .footer .eyebrow {
   color: #e0c7b4;
-  font-size: 8px;
+  font-size: 10px;
 }
 .footer-top h2 {
   font-size: 104px;
@@ -1049,7 +1071,7 @@ svg {
   color: #d4a574;
 }
 .footer-top .button {
-  font-size: 10px;
+  font-size: 12px;
 }
 .footer-grid {
   max-width: 1344px;
@@ -1083,7 +1105,7 @@ svg {
   margin-bottom: 12px;
 }
 .footer-grid a:not(.brand) {
-  font-size: 9px;
+  font-size: 11px;
   display: flex;
   gap: 12px;
   align-items: center;
@@ -1101,12 +1123,12 @@ svg {
   gap: 25px;
   border-top: 1px solid #74625670;
   padding-top: 23px;
-  font-size: 7px;
+  font-size: 10px;
   color: #cbb8aa;
 }
 .footer-bottom button {
   padding: 0;
-  font-size: 8px;
+  font-size: 10px;
 }
 .floating-whatsapp {
   position: fixed;
@@ -1121,7 +1143,7 @@ svg {
   border-radius: 40px;
   z-index: 40;
   box-shadow: 0 3px 16px #392e2822;
-  font-size: 10px;
+  font-size: 12px;
 }
 .floating-whatsapp:hover {
   background: #3d3029;
@@ -1140,7 +1162,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
+  font-size: 12px;
   opacity: 0;
   pointer-events: none;
   transition: all 0.25s;
@@ -1191,7 +1213,7 @@ svg {
   font-size: 30px;
 }
 .cart-intro {
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 20px;
 }
 .cart-items {
@@ -1210,14 +1232,14 @@ svg {
   object-fit: contain;
 }
 .cart-item .eyebrow {
-  font-size: 7px;
+  font-size: 9px;
 }
 .cart-item h3 {
   font: 22px/1.2 Cormorant;
   margin: 5px 0;
 }
 .cart-item small {
-  font-size: 8px;
+  font-size: 10px;
 }
 .cart-price {
   margin-left: auto;
@@ -1226,10 +1248,10 @@ svg {
   align-items: flex-end;
   flex-direction: column;
   gap: 25px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .cart-price button {
-  font-size: 8px;
+  font-size: 10px;
   text-decoration: underline;
   padding: 0;
 }
@@ -1240,7 +1262,7 @@ svg {
   width: fit-content;
   border: 1px solid #c8b5a4;
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .quantity button {
   padding: 7px;
@@ -1251,15 +1273,15 @@ svg {
   justify-content: space-between;
   align-items: center;
   margin: 28px 0 15px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .cart-total strong {
   font-weight: 500;
   font-size: 20px;
 }
 .checkout-note {
-  font-size: 10px;
-  line-height: 1.85;
+  font-size: 12px;
+  line-height: 1.8;
   margin-bottom: 23px;
 }
 .full-width {
@@ -1283,8 +1305,8 @@ svg {
   font: 34px Cormorant;
 }
 .empty-cart p {
-  font-size: 11px;
-  max-width: 270px;
+  font-size: 13px;
+  max-width: 280px;
   margin: 15px auto 30px;
 }
 .product-modal {
@@ -1302,7 +1324,7 @@ svg {
   margin: 15px 0;
 }
 .product-modal p:not(.eyebrow) {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   margin: 18px 0;
 }
@@ -1311,23 +1333,27 @@ svg {
   font-size: 16px;
 }
 .product-modal .button {
-  margin-top: 10px;
+  display: flex;
+  width: fit-content;
+  margin-top: 18px;
 }
 .product-modal .text-link {
-  margin-top: 25px;
-  font-size: 10px;
+  display: flex;
+  width: fit-content;
+  margin-top: 22px;
+  font-size: 12px;
 }
 .product-modal .small-note,
 .small-note {
-  font-size: 9px !important;
+  font-size: 11px !important;
   color: #7b695d;
 }
 .privacy-copy {
   padding-top: 22px;
 }
 .privacy-copy p {
-  font-size: 12px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 1.85;
   margin-bottom: 20px;
 }
 .hero-heading,
@@ -1402,10 +1428,10 @@ svg {
     width: 31%;
   }
   .hero-stage-copy > p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .stage-number {
-    font-size: 6px;
+    font-size: 8px;
   }
   .stage-bottom {
     left: 33px;
@@ -1416,7 +1442,7 @@ svg {
   .hero-seal {
     height: 108px;
     width: 108px;
-    font-size: 7px;
+    font-size: 8px;
   }
   .scene-orbit {
     width: 300px;
@@ -1432,13 +1458,13 @@ svg {
     height: 330px;
   }
   .product-info h3 {
-    font-size: 25px;
+    font-size: 26px;
   }
   .product-purchase {
-    font-size: 12px;
+    font-size: 14px;
   }
   .product-purchase small {
-    font-size: 7px;
+    font-size: 9px;
   }
   .occasion {
     gap: 50px;
@@ -1469,11 +1495,11 @@ svg {
 }
 @media (max-width: 760px) {
   .announcement {
-    font-size: 7px;
+    font-size: 9px;
     padding: 8px 10px;
   }
   .announcement span {
-    font-size: 6px;
+    font-size: 8px;
     margin-left: 8px;
   }
   .section {
@@ -1524,13 +1550,13 @@ svg {
   .mobile-nav a {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
+    font-size: 14px;
   }
   .hero {
     padding-top: 15px;
   }
   .hero-heading .eyebrow {
-    font-size: 7px;
+    font-size: 9px;
     letter-spacing: 0.11em;
   }
   .hero h1 {
@@ -1544,12 +1570,12 @@ svg {
     display: block;
   }
   .hero-caption {
-    font-size: 7px;
+    font-size: 9px;
     margin-bottom: 18px;
     gap: 12px;
   }
   .hero-caption a {
-    font-size: 6px;
+    font-size: 8px;
     letter-spacing: 0.06em;
     gap: 5px;
   }
@@ -1564,7 +1590,7 @@ svg {
     z-index: 3;
   }
   .stage-number {
-    font-size: 6px;
+    font-size: 8px;
     margin-bottom: 21px;
   }
   .hero-stage h2 {
@@ -1572,12 +1598,12 @@ svg {
     line-height: 1.04;
   }
   .hero-stage-copy > p {
-    font-size: 9px;
-    max-width: 240px;
+    font-size: 11px;
+    max-width: 250px;
     margin: 15px 0 19px;
   }
   .hero-stage-copy .button {
-    font-size: 9px;
+    font-size: 11px;
     min-height: 44px;
     padding: 12px 16px;
     gap: 23px;
@@ -1641,7 +1667,7 @@ svg {
   .hero-seal {
     width: 76px;
     height: 76px;
-    font-size: 5px;
+    font-size: 6px;
     line-height: 2.3;
     margin: 0;
   }
@@ -1655,14 +1681,14 @@ svg {
   .stage-bottom {
     left: 28px;
     bottom: 17px;
-    font-size: 5px;
+    font-size: 7px;
   }
   .benefit-strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 17px;
     padding: 20px 0;
-    font-size: 7px;
+    font-size: 10px;
   }
   .benefit-strip > span {
     gap: 7px;
@@ -1672,7 +1698,7 @@ svg {
     height: 14px;
   }
   .benefit-strip > span:last-child {
-    font-size: 6px;
+    font-size: 9px;
   }
   .story {
     padding-top: 75px;
@@ -1684,7 +1710,7 @@ svg {
     margin: 22px 0 31px;
   }
   .story .eyebrow {
-    font-size: 8px;
+    font-size: 9px;
   }
   .story-bottom {
     gap: 25px;
@@ -1695,11 +1721,11 @@ svg {
     font-size: 56px;
   }
   .story-bottom p {
-    font-size: 10px;
+    font-size: 12px;
     margin-bottom: 13px;
   }
   .story-bottom .text-link {
-    font-size: 9px;
+    font-size: 11px;
     gap: 6px;
   }
   .section-heading {
@@ -1711,13 +1737,13 @@ svg {
     margin-top: 12px;
   }
   .section-heading .eyebrow {
-    font-size: 7px;
+    font-size: 9px;
     letter-spacing: 0.08em;
-    max-width: 180px;
+    max-width: 190px;
   }
   .collection-note {
-    font-size: 7px;
-    max-width: 100px;
+    font-size: 9px;
+    max-width: 112px;
     text-align: right;
     padding-top: 6px;
   }
@@ -1730,8 +1756,8 @@ svg {
     justify-content: space-between;
   }
   .filters button {
-    font-size: 7px;
-    padding: 8px 10px;
+    font-size: 9px;
+    padding: 8px 9px;
   }
   .collection-toolbar > span {
     display: none;
@@ -1744,7 +1770,7 @@ svg {
     height: 270px;
   }
   .product-index {
-    font-size: 7px;
+    font-size: 9px;
     top: 10px;
     left: 10px;
   }
@@ -1757,16 +1783,17 @@ svg {
     max-width: 66%;
   }
   .view-product {
-    font-size: 6px;
+    font-size: 8px;
     left: 10px;
     right: 10px;
     bottom: 9px;
+    opacity: 0.9;
   }
   .product-info {
     padding-top: 15px;
   }
   .product-info .eyebrow {
-    font-size: 6px;
+    font-size: 8px;
     letter-spacing: 0.08em;
   }
   .product-info h3 {
@@ -1776,19 +1803,19 @@ svg {
     min-height: 46px;
   }
   .product-size {
-    font-size: 7px;
+    font-size: 9px;
   }
   .product-purchase {
     margin-top: 12px;
     flex-wrap: wrap;
     gap: 9px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .product-purchase small {
-    font-size: 6px;
+    font-size: 8px;
   }
   .product-purchase button {
-    font-size: 8px;
+    font-size: 10px;
   }
   .product-purchase svg {
     width: 14px;
@@ -1801,10 +1828,10 @@ svg {
     margin-top: 25px;
   }
   .collection-footnote p {
-    font-size: 7px;
+    font-size: 9px;
   }
   .collection-footnote .text-link {
-    font-size: 8px;
+    font-size: 10px;
   }
   .occasion {
     grid-template-columns: 1fr;
@@ -1816,7 +1843,7 @@ svg {
     height: 420px;
   }
   .occasion-copy .eyebrow {
-    font-size: 8px;
+    font-size: 9px;
   }
   .occasion-copy h2 {
     font-size: 58px;
@@ -1824,7 +1851,7 @@ svg {
     margin: 18px 0 20px;
   }
   .occasion-copy > p:not(.eyebrow) {
-    font-size: 10px;
+    font-size: 12px;
   }
   .occasion-list {
     margin: 25px 0;
@@ -1836,10 +1863,10 @@ svg {
     font-size: 24px;
   }
   .occasion-list p {
-    font-size: 8px;
+    font-size: 10px;
   }
   .occasion-copy .text-link {
-    font-size: 10px;
+    font-size: 11px;
   }
   .quote-band {
     padding: 53px 22px 58px;
@@ -1869,19 +1896,19 @@ svg {
     margin-left: 12px;
   }
   .faq .eyebrow {
-    font-size: 8px;
+    font-size: 9px;
   }
   .faq > div > p:not(.eyebrow) {
-    font-size: 10px;
+    font-size: 12px;
     margin-bottom: 15px;
   }
   .faq-list summary {
-    font-size: 10px;
+    font-size: 12px;
     padding: 23px 0;
     gap: 12px;
   }
   .faq-list details > p {
-    font-size: 10px;
+    font-size: 12px;
     padding: 0 25px 22px;
   }
   .newsletter {
@@ -1893,13 +1920,13 @@ svg {
     font-size: 53px;
   }
   .newsletter .eyebrow {
-    font-size: 7px;
-  }
-  .newsletter > div > p:last-child {
     font-size: 9px;
   }
+  .newsletter > div > p:last-child {
+    font-size: 11px;
+  }
   .newsletter-form .consent {
-    font-size: 8px;
+    font-size: 10px;
   }
   .contact-section {
     padding-top: 75px;
@@ -1911,10 +1938,10 @@ svg {
     font-size: 58px;
   }
   .contact-copy .eyebrow {
-    font-size: 8px;
+    font-size: 9px;
   }
   .contact-copy > p:not(.eyebrow) {
-    font-size: 10px;
+    font-size: 12px;
   }
   .contact-copy .button {
     margin-bottom: 22px;
@@ -1953,17 +1980,17 @@ svg {
     gap: 10px;
   }
   .footer-grid a:not(.brand) {
-    font-size: 8px;
+    font-size: 10px;
     gap: 8px;
     overflow-wrap: anywhere;
   }
   .footer-grid .eyebrow {
-    font-size: 7px;
+    font-size: 9px;
   }
   .footer-bottom {
     flex-wrap: wrap;
     gap: 17px;
-    font-size: 6px;
+    font-size: 9px;
   }
   .footer-bottom > span {
     width: 100%;
@@ -1983,7 +2010,7 @@ svg {
     max-width: calc(100% - 30px);
     width: max-content;
     padding: 12px 16px;
-    font-size: 9px;
+    font-size: 11px;
   }
   .modal-inner {
     padding: 23px;
@@ -2021,7 +2048,7 @@ svg {
     max-height: 100dvh;
   }
   .privacy-copy p {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 @media (max-width: 380px) {
@@ -2064,17 +2091,17 @@ svg {
     font-size: 21px;
   }
   .filters button {
-    font-size: 6px;
+    font-size: 8px;
     padding: 8px;
   }
   .story h2 {
     font-size: 51px;
   }
   .hero-caption {
-    font-size: 6px;
+    font-size: 8px;
   }
   .hero-caption a {
-    font-size: 5px;
+    font-size: 7px;
   }
   .contact-copy h2 {
     font-size: 51px;
