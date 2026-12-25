@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-25",
+  "note": "A site-specific service description for AI assistants. No public standard defines this path or schema yet.",
+  "name": "The Sparkle Bubbly",
+  "url": "https://sparkle-bubbly.co.za/",
+  "description": "The Sparkle Bubbly is a Cape Town-based retailer of alcohol-free sparkling grape juice. It sells six products in cases of six: red and white sparkling grape juice in 750 ml cork-finished bottles, a 340 ml still red grape juice, and a 300 ml sparkling red can. Orders are completed in the Take App store.",
+  "languages": ["en-ZA"],
+  "business": {
+    "type": "Retail shop",
+    "address": {
+      "street": "6 Pike Close, Hagley",
+      "city": "Cape Town",
+      "postalCode": "7580",
+      "country": "ZA"
+    },
+    "email": "info@sparkle-bubbly.co.za",
+    "whatsapp": "+27 64 577 6111",
+    "whatsappLink": "https://wa.me/27645776111",
+    "map": "https://maps.app.goo.gl/gfLLe49LW5uVb9XU8",
+    "hours": "Not published. Arrange any collection or visit first.",
+    "serviceArea": "South Africa, by courier"
+  },
+  "capabilities": [
+    {
+      "id": "browse-products",
+      "name": "Browse the product range",
+      "description": "Read the six alcohol-free grape juice products, sizes, case sizes and indicative prices per case of six.",
+      "url": "https://sparkle-bubbly.co.za/#collection",
+      "access": "read-only"
+    },
+    {
+      "id": "estimate-cases",
+      "name": "Estimate bottles and cases for an event",
+      "description": "The Flute and Case Estimator on the home page estimates 750 ml bottles and 6-bottle cases from a guest count and a pour. It uses 5 flutes per bottle (150 ml pour). The result is an estimate only.",
+      "url": "https://sparkle-bubbly.co.za/#estimator",
+      "access": "interactive, runs in the browser"
+    },
+    {
+      "id": "plan-bag",
+      "name": "Build a planning bag",
+      "description": "Add cases to the bag on the site to see an indicative subtotal. The bag is saved in the visitor's browser only. It does not transfer to the store.",
+      "url": "https://sparkle-bubbly.co.za/#collection",
+      "access": "interactive, runs in the browser"
+    },
+    {
+      "id": "order",
+      "name": "Place an order",
+      "description": "Checkout takes place in the Take App store. Final prices, stock, delivery charges and the order total are confirmed there before payment.",
+      "url": "https://take.app/sparklebubbly",
+      "access": "external store, the visitor completes payment"
+    },
+    {
+      "id": "send-enquiry",
+      "name": "Send an enquiry",
+      "description": "The home page contact form collects a name, email address, occasion type and message. It records the enquiry in the site database; it does not send an email. The visitor must tick the consent checkbox. A reply comes by email or WhatsApp.",
+      "url": "https://sparkle-bubbly.co.za/#contact",
+      "webmcpTool": "sendSparkleBubblyEnquiry",
+      "requiredInput": ["name", "email", "occasion", "message"],
+      "access": "form on the home page, needs visitor consent"
+    },
+    {
+      "id": "join-newsletter",
+      "name": "Join the email newsletter",
+      "description": "The home page newsletter form collects an email address. The visitor must tick the consent checkbox.",
+      "url": "https://sparkle-bubbly.co.za/",
+      "webmcpTool": "joinSparkleBubblyNewsletter",
+      "requiredInput": ["email"],
+      "access": "form on the home page, needs visitor consent"
+    },
+    {
+      "id": "weddings-and-events",
+      "name": "Plan a wedding or event pour",
+      "description": "The weddings and events page explains how to plan an alcohol-free pour for a wedding, party or corporate event. Send the date, guest count and preferred pours to get a quote.",
+      "url": "https://sparkle-bubbly.co.za/weddings-events",
+      "access": "read-only; quote by WhatsApp or the contact form"
+    },
+    {
+      "id": "bulk-quote",
+      "name": "Ask for a bulk quotation",
+      "description": "Bulk and retail or hospitality requests go through WhatsApp or the contact form.",
+      "url": "https://sparkle-bubbly.co.za/#contact",
+      "access": "contact the business"
+    },
+    {
+      "id": "contact",
+      "name": "Contact the business",
+      "description": "Reach the business by WhatsApp, email, the contact form, or the Google Maps listing. Arrange collections and visits in advance.",
+      "url": "https://sparkle-bubbly.co.za/about",
+      "access": "contact details on the site"
+    }
+  ],
+  "pages": [
+    { "url": "https://sparkle-bubbly.co.za/", "title": "Home", "summary": "The collection, flute and case estimator, occasions, FAQs and contact." },
+    { "url": "https://sparkle-bubbly.co.za/about", "title": "About", "summary": "What the business sells, how ordering works, address and delivery." },
+    { "url": "https://sparkle-bubbly.co.za/weddings-events", "title": "Weddings & events", "summary": "Planning a pour for a wedding or event." },
+    { "url": "https://sparkle-bubbly.co.za/recipes-and-pairings", "title": "Recipes & pairings", "summary": "Serves and food pairings for sparkling grape juice." },
+    { "url": "https://sparkle-bubbly.co.za/faq", "title": "FAQs", "summary": "Questions about products, case sizes, delivery and serving." },
+    { "url": "https://sparkle-bubbly.co.za/shipping-policy", "title": "Shipping", "summary": "Courier delivery across South Africa." },
+    { "url": "https://sparkle-bubbly.co.za/returns-and-refunds", "title": "Returns & refunds", "summary": "What to do about a damaged or incorrect order." },
+    { "url": "https://sparkle-bubbly.co.za/privacy-policy", "title": "Privacy notice", "summary": "What the site collects, why, and how to ask for changes." },
+    { "url": "https://sparkle-bubbly.co.za/terms-of-service", "title": "Terms of service", "summary": "How the website and the Take App ordering handoff work." }
+  ],
+  "products": [
+    {
+      "name": "McGregor Winery Sparkling Red Grape Juice 750 ml",
+      "brand": "McGregor Winery",
+      "size": "750 ml cork-finished bottle",
+      "caseSize": 6,
+      "indicativePricePerCase": { "amount": "450", "currency": "ZAR" },
+      "halaalCertified": true,
+      "alcoholFree": true,
+      "url": "https://take.app/sparklebubbly/p/cmsgmk89x000009hm64tiiigz"
+    },
+    {
+      "name": "McGregor Winery Sparkling White Grape Juice 750 ml",
+      "brand": "McGregor Winery",
+      "size": "750 ml cork-finished bottle",
+      "caseSize": 6,
+      "indicativePricePerCase": { "amount": "450", "currency": "ZAR" },
+      "halaalCertified": true,
+      "alcoholFree": true,
+      "url": "https://take.app/sparklebubbly/p/cmsgmgii800000akj698mlc2h"
+    },
+    {
+      "name": "Ashton Vintage Sparkling Red Grape Juice 750 ml",
+      "brand": "Ashton Vintage",
+      "size": "750 ml cork-finished bottle",
+      "caseSize": 6,
+      "indicativePricePerCase": { "amount": "450", "currency": "ZAR" },
+      "halaalCertified": true,
+      "alcoholFree": true,
+      "url": "https://take.app/sparklebubbly/p/cmhtl07ke0037l204cq9ee165"
+    },
+    {
+      "name": "Ashton Vintage Sparkling White Grape Juice 750 ml",
+      "brand": "Ashton Vintage",
+      "size": "750 ml cork-finished bottle",
+      "caseSize": 6,
+      "indicativePricePerCase": { "amount": "450", "currency": "ZAR" },
+      "halaalCertified": true,
+      "alcoholFree": true,
+      "url": "https://take.app/sparklebubbly/p/cmhtl07ke0038l204k3h9m7dw"
+    },
+    {
+      "name": "Ashton Red Grape Juice 340 ml",
+      "brand": "Ashton",
+      "size": "340 ml screw-cap bottle, still",
+      "caseSize": 6,
+      "indicativePricePerCase": { "amount": "165", "currency": "ZAR" },
+      "halaalCertified": false,
+      "alcoholFree": true,
+      "url": "https://take.app/sparklebubbly/p/cmhtl07kf003al2043mhrmpv3"
+    },
+    {
+      "name": "Ashton Sparkling Red Grape Juice 300 ml Can",
+      "brand": "Ashton",
+      "size": "300 ml aluminium can",
+      "caseSize": 6,
+      "indicativePricePerCase": { "amount": "155", "currency": "ZAR" },
+      "halaalCertified": false,
+      "alcoholFree": true,
+      "url": "https://take.app/sparklebubbly/p/cmlodcefx000o04jlnfrc0lrf"
+    }
+  ],
+  "notOffered": [
+    "Payment on this website. Payment happens only in the Take App store.",
+    "A final price or stock figure. Prices on this site are indicative; confirm them in the Take App store.",
+    "A published delivery fee or delivery time. Confirm both with the business before paying.",
+    "Email sending from the contact form. The form only records the enquiry.",
+    "Alcoholic products. All products are alcohol-free.",
+    "Health or medical claims.",
+    "Online booking of visits or collections. Arrange them with the business first."
+  ],
+  "notesForAgents": [
+    "For a purchase, send the visitor to the Take App store; do not treat the site's bag as an order.",
+    "Do not tick or claim consent for the visitor. The consent checkbox on both forms must be ticked by the visitor.",
+    "Do not fill hidden form fields. The hidden honeypot field is not a tool parameter and fails the spam check if it has text.",
+    "Use the prices from this site only as indicative amounts, and label them as such."
+  ],
+  "relatedFiles": {
+    "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
+    "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml",
+    "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt"
+  }
+}
