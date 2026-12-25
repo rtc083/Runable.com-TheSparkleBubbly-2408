@@ -56,14 +56,10 @@
   max-width: 760px;
   margin-bottom: 14px;
 }
-.events-section a {
+.events-section a:not(.button) {
   color: #8c5c39;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-.events-section a.button {
-  color: inherit;
-  text-decoration: none;
 }
 .events-cards {
   list-style: none;
@@ -221,8 +217,12 @@
     margin-bottom: 48px;
   }
   .events-hero h1 {
-    font-size: 40px;
-    line-height: 1.04;
+    font-size: 38px;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .events-hero h1 em {
+    display: inline;
   }
   .events-hero > p:not(.eyebrow) {
     font-size: 13px;
