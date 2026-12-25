@@ -301,10 +301,52 @@
   }
 }
 @media (max-width: 900px) and (min-width: 761px) {
-  .nav-left,
+  .site-header {
+    height: 94px;
+  }
+  .nav-left {
+    display: none;
+  }
+  .brand {
+    width: 110px;
+  }
+  .brand-name {
+    font-size: 31px;
+  }
   .nav-right {
-    gap: 10px;
-    font-size: 10px;
+    width: auto;
+    gap: 15px;
+  }
+  .nav-right > a {
+    display: none;
+  }
+  .mobile-menu {
+    display: flex;
+    padding-right: 0;
+  }
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    background: #f5e6dc;
+    padding: 20px 32px;
+    gap: 20px;
+    border-top: 1px solid #e0cbb8;
+  }
+  .mobile-nav a {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  .mobile-nav-label {
+    font:
+      500 9px/1.6 Poppins,
+      sans-serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #756960;
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid #e0cbb8;
   }
 }
 @media (max-width: 760px) {
