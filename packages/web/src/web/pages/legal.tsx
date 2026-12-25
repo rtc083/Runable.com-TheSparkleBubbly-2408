@@ -244,7 +244,9 @@ export default function Legal({ kind }: { kind: LegalKey }) {
         <Body />
       </main>
       <footer className="legal-footer">
-        <nav aria-label="Policies">
+        <nav aria-label="Site links">
+          <a href="/">Shop</a>
+          <a href="/about">About</a>
           <a href="/shipping-policy">Shipping</a>
           <a href="/returns-and-refunds">Returns &amp; Refunds</a>
           <a href="/privacy-policy">Privacy</a>
