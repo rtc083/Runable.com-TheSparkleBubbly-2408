@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Landing from "../src/web/pages/landing";
 import Legal from "../src/web/pages/legal";
-import Weddings, { weddingFaqs, weddingMeta } from "../src/web/pages/weddings";
+import Weddings, { weddingMeta } from "../src/web/pages/weddings";
 import Faq, { faqMeta } from "../src/web/pages/faq";
 import Recipes, { recipesMeta } from "../src/web/pages/recipes";
 import { faqs } from "../src/web/lib/catalogue";
@@ -93,16 +93,6 @@ for (const p of legalPages) {
   console.log(`Pre-rendered ${p.route}`);
 }
 
-const weddingsFaqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: weddingFaqs.map(([question, answer]) => ({
-    "@type": "Question",
-    name: question,
-    acceptedAnswer: { "@type": "Answer", text: answer },
-  })),
-};
-const weddingsFaqScript = `<script type="application/ld+json">${JSON.stringify(weddingsFaqSchema).replace(/</g, "\\u003c")}</script>`;
 const weddingsMarkup = renderToString(<Weddings />);
 const weddingsHtml = html
   .replace(mount, `<div id="root">${weddingsMarkup}</div>`)
@@ -126,8 +116,7 @@ const weddingsHtml = html
   .replace(
     /<meta property="og:url" content="[^"]*"\s*\/?>/,
     `<meta property="og:url" content="https://sparkle-bubbly.co.za/weddings-events" />`,
-  )
-  .replace("</head>", `${weddingsFaqScript}\n</head>`);
+  );
 await mkdir(resolve(dist, "weddings-events"), { recursive: true });
 await writeFile(resolve(dist, "weddings-events", "index.html"), weddingsHtml);
 console.log("Pre-rendered /weddings-events");
