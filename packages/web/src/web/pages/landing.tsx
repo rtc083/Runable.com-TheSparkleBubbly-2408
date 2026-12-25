@@ -498,6 +498,7 @@ export default function Landing() {
             ["Get in touch", "contact"],
             ["Weddings & events", "/weddings-events"],
             ["Recipes & pairings", "/recipes-and-pairings"],
+            ["About The Sparkle Bubbly", "/about"],
           ].map(([name, id]) => (
             <a
               href={id.startsWith("/") ? id : `#${id}`}
