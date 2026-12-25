@@ -28,7 +28,7 @@ export const weddingFaqs: [string, string][] = [
   ],
   [
     "How far in advance should I order for my wedding?",
-    "We recommend ordering at least two weeks before your event so there is time to confirm stock and delivery arrangements. Send your date and guest count to us on WhatsApp and we will confirm what is possible.",
+    "We do not set a fixed lead time. Delivery timing depends on stock and your venue. Send your date, venue and guest count to us on WhatsApp, and we will confirm what is possible before you order.",
   ],
   [
     "Are the case prices on this page final?",
