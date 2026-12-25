@@ -103,6 +103,7 @@ export default function Faq() {
           <a href="/#estimator">Flute &amp; case estimator</a>
           <a href="/weddings-events">Weddings &amp; events</a>
           <a href="/recipes-and-pairings">Recipes &amp; pairings</a>
+          <a href="/about">About</a>
           <a href="/shipping-policy">Shipping</a>
           <a href="/returns-and-refunds">Returns &amp; Refunds</a>
           <a href="/privacy-policy">Privacy</a>
