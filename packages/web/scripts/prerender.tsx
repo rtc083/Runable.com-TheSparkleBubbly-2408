@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Landing from "../src/web/pages/landing";
 import Legal from "../src/web/pages/legal";
+import Weddings, { weddingFaqs, weddingMeta } from "../src/web/pages/weddings";
 import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
@@ -91,3 +92,42 @@ for (const p of legalPages) {
   await writeFile(resolve(outDir, "index.html"), pageHtml);
   console.log(`Pre-rendered ${p.route}`);
 }
+
+const weddingsFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: weddingFaqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+const weddingsFaqScript = `<script type="application/ld+json">${JSON.stringify(weddingsFaqSchema).replace(/</g, "\\u003c")}</script>`;
+const weddingsMarkup = renderToString(<Weddings />);
+const weddingsHtml = html
+  .replace(mount, `<div id="root">${weddingsMarkup}</div>`)
+  .replace(/<title>[^<]*<\/title>/, `<title>${weddingMeta.title}</title>`)
+  .replace(
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${weddingMeta.description}" />`,
+  )
+  .replace(
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${weddingMeta.title}" />`,
+  )
+  .replace(
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${weddingMeta.description}" />`,
+  )
+  .replace(
+    /<link rel="canonical" href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="https://sparkle-bubbly.co.za/weddings-events" />`,
+  )
+  .replace(
+    /<meta property="og:url" content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="https://sparkle-bubbly.co.za/weddings-events" />`,
+  )
+  .replace("</head>", `${weddingsFaqScript}\n</head>`);
+await mkdir(resolve(dist, "weddings-events"), { recursive: true });
+await writeFile(resolve(dist, "weddings-events", "index.html"), weddingsHtml);
+console.log("Pre-rendered /weddings-events");
