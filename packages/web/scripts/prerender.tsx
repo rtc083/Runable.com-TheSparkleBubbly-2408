@@ -6,6 +6,7 @@ import Landing from "../src/web/pages/landing";
 import Legal from "../src/web/pages/legal";
 import Weddings, { weddingFaqs, weddingMeta } from "../src/web/pages/weddings";
 import Faq, { faqMeta } from "../src/web/pages/faq";
+import Recipes, { recipeFaqs, recipesMeta } from "../src/web/pages/recipes";
 import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
@@ -161,3 +162,42 @@ const faqPageHtml = html
 await mkdir(resolve(dist, "faq"), { recursive: true });
 await writeFile(resolve(dist, "faq", "index.html"), faqPageHtml);
 console.log("Pre-rendered /faq");
+
+const recipesFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: recipeFaqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+const recipesFaqScript = `<script type="application/ld+json">${JSON.stringify(recipesFaqSchema).replace(/</g, "\\u003c")}</script>`;
+const recipesMarkup = renderToString(<Recipes />);
+const recipesHtml = html
+  .replace(mount, `<div id="root">${recipesMarkup}</div>`)
+  .replace(/<title>[^<]*<\/title>/, `<title>${recipesMeta.title}</title>`)
+  .replace(
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${recipesMeta.description}" />`,
+  )
+  .replace(
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${recipesMeta.title}" />`,
+  )
+  .replace(
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${recipesMeta.description}" />`,
+  )
+  .replace(
+    /<link rel="canonical" href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="https://sparkle-bubbly.co.za/recipes-and-pairings" />`,
+  )
+  .replace(
+    /<meta property="og:url" content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="https://sparkle-bubbly.co.za/recipes-and-pairings" />`,
+  )
+  .replace("</head>", `${recipesFaqScript}\n</head>`);
+await mkdir(resolve(dist, "recipes-and-pairings"), { recursive: true });
+await writeFile(resolve(dist, "recipes-and-pairings", "index.html"), recipesHtml);
+console.log("Pre-rendered /recipes-and-pairings");
