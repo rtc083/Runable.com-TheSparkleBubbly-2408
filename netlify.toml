@@ -1,0 +1,3 @@
+[build]
+  command = "bun run --filter @template/web build"
+  publish = "packages/web/dist"
