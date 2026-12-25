@@ -2,6 +2,7 @@ import { Route, Switch } from "wouter";
 import Index from "./pages/index";
 import Legal from "./pages/legal";
 import Weddings from "./pages/weddings";
+import Faq from "./pages/faq";
 import { Provider } from "./components/provider";
 import { AgentFeedback } from "@runablehq/website-runtime";
 import "./footer-map.css";
@@ -17,6 +18,9 @@ function App() {
         </Route>
         <Route path="/weddings-events">
           <Weddings />
+        </Route>
+        <Route path="/faq">
+          <Faq />
         </Route>
         <Route path="/terms-of-service">
           <Legal kind="terms" />

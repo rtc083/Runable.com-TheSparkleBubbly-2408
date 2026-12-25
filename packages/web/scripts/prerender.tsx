@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Landing from "../src/web/pages/landing";
 import Legal from "../src/web/pages/legal";
 import Weddings, { weddingFaqs, weddingMeta } from "../src/web/pages/weddings";
+import Faq, { faqMeta } from "../src/web/pages/faq";
 import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
@@ -131,3 +132,32 @@ const weddingsHtml = html
 await mkdir(resolve(dist, "weddings-events"), { recursive: true });
 await writeFile(resolve(dist, "weddings-events", "index.html"), weddingsHtml);
 console.log("Pre-rendered /weddings-events");
+
+const faqPageMarkup = renderToString(<Faq />);
+const faqPageHtml = html
+  .replace(mount, `<div id="root">${faqPageMarkup}</div>`)
+  .replace(/<title>[^<]*<\/title>/, `<title>${faqMeta.title}</title>`)
+  .replace(
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${faqMeta.description}" />`,
+  )
+  .replace(
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${faqMeta.title}" />`,
+  )
+  .replace(
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${faqMeta.description}" />`,
+  )
+  .replace(
+    /<link rel="canonical" href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="https://sparkle-bubbly.co.za/faq" />`,
+  )
+  .replace(
+    /<meta property="og:url" content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="https://sparkle-bubbly.co.za/faq" />`,
+  )
+  .replace("</head>", `${faqScript}\n</head>`);
+await mkdir(resolve(dist, "faq"), { recursive: true });
+await writeFile(resolve(dist, "faq", "index.html"), faqPageHtml);
+console.log("Pre-rendered /faq");
