@@ -52,6 +52,13 @@ function WhatsAppLink({
     </a>
   );
 }
+// Experimental WebMCP attributes for Chrome's agent trial. Other browsers ignore these attributes.
+function webMcp(toolname: string, tooldescription: string) {
+  return { toolname, tooldescription };
+}
+function webMcpParam(toolparamdescription: string) {
+  return { toolparamdescription };
+}
 function Newsletter({ onPrivacy }: { onPrivacy: () => void }) {
   const subscription = useSubscribe();
   function submit(e: FormEvent<HTMLFormElement>) {
@@ -78,7 +85,14 @@ function Newsletter({ onPrivacy }: { onPrivacy: () => void }) {
           Be part of our circle.
         </p>
       </div>
-      <form onSubmit={submit} className="newsletter-form">
+      <form
+        onSubmit={submit}
+        className="newsletter-form"
+        {...webMcp(
+          "joinSparkleBubblyNewsletter",
+          "Join The Sparkle Bubbly email newsletter for new pours, occasions and inspiration.",
+        )}
+      >
         <label htmlFor="newsletter-email">Your email address</label>
         <div className="email-row">
           <input
@@ -89,6 +103,7 @@ function Newsletter({ onPrivacy }: { onPrivacy: () => void }) {
             placeholder="you@example.com"
             required
             maxLength={254}
+            {...webMcpParam("Email address that will receive the newsletter")}
           />
           <button type="submit" disabled={subscription.isPending} aria-label="Join newsletter">
             {subscription.isPending ? "Joining…" : <ArrowRight size={24} />}
@@ -172,7 +187,14 @@ function Contact({ onPrivacy }: { onPrivacy: () => void }) {
         </a>
         <small>Please arrange collections and visits in advance.</small>
       </div>
-      <form className="contact-form" onSubmit={submit}>
+      <form
+        className="contact-form"
+        onSubmit={submit}
+        {...webMcp(
+          "sendSparkleBubblyEnquiry",
+          "Send an enquiry to The Sparkle Bubbly about an occasion, order, delivery or retail request. Direct orders go through the Take App store.",
+        )}
+      >
         <div className="two-fields">
           <label>
             Your name
@@ -183,6 +205,7 @@ function Contact({ onPrivacy }: { onPrivacy: () => void }) {
               required
               minLength={2}
               maxLength={100}
+              {...webMcpParam("Customer's full name")}
             />
           </label>
           <label>
@@ -194,12 +217,13 @@ function Contact({ onPrivacy }: { onPrivacy: () => void }) {
               placeholder="you@example.com"
               required
               maxLength={254}
+              {...webMcpParam("Customer's email address for the reply")}
             />
           </label>
         </div>
         <label>
           What are we celebrating?
-          <select name="occasion">
+          <select name="occasion" {...webMcpParam("Type of occasion for the enquiry")}>
             <option>Everyday sparkle</option>
             <option>Wedding or celebration</option>
             <option>Retail or hospitality</option>
@@ -216,6 +240,7 @@ function Contact({ onPrivacy }: { onPrivacy: () => void }) {
             required
             minLength={10}
             maxLength={3000}
+            {...webMcpParam("Details of the enquiry, such as occasion, guest count and delivery town")}
           />
         </label>
         <input
