@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -61,13 +61,16 @@ function webMcpParam(toolparamdescription: string) {
 }
 function Newsletter({ onPrivacy }: { onPrivacy: () => void }) {
   const subscription = useSubscribe();
+  // The honeypot has no name attribute, so WebMCP does not list it as a tool parameter.
+  // Read its value directly; any text in it still fails the server spam check.
+  const honeypot = useRef<HTMLInputElement>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     subscription.mutate({
       email: String(data.get("email")),
       consent: true,
-      website: String(data.get("website") || ""),
+      website: honeypot.current?.value ?? "",
     });
   }
   return (
@@ -110,8 +113,8 @@ function Newsletter({ onPrivacy }: { onPrivacy: () => void }) {
           </button>
         </div>
         <input
+          ref={honeypot}
           className="honeypot"
-          name="website"
           tabIndex={-1}
           autoComplete="off"
           aria-hidden="true"
@@ -140,6 +143,9 @@ function Newsletter({ onPrivacy }: { onPrivacy: () => void }) {
 }
 function Contact({ onPrivacy }: { onPrivacy: () => void }) {
   const contact = useContact();
+  // The honeypot has no name attribute, so WebMCP does not list it as a tool parameter.
+  // Read its value directly; any text in it still fails the server spam check.
+  const honeypot = useRef<HTMLInputElement>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
@@ -149,7 +155,7 @@ function Contact({ onPrivacy }: { onPrivacy: () => void }) {
       occasion: String(d.get("occasion")) as "Everyday sparkle",
       message: String(d.get("message")),
       consent: true,
-      website: String(d.get("website") || ""),
+      website: honeypot.current?.value ?? "",
     });
   }
   return (
@@ -244,7 +250,7 @@ function Contact({ onPrivacy }: { onPrivacy: () => void }) {
           />
         </label>
         <input
-          name="website"
+          ref={honeypot}
           className="honeypot"
           tabIndex={-1}
           autoComplete="off"
