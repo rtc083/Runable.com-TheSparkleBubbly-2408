@@ -497,6 +497,18 @@ export default function Landing() {
               <ArrowUpRight size={18} />
             </a>
           ))}
+          <p className="mobile-nav-label">Policies</p>
+          {[
+            ["Shipping", "/shipping-policy"],
+            ["Returns & refunds", "/returns-and-refunds"],
+            ["Privacy", "/privacy-policy"],
+            ["Terms of service", "/terms-of-service"],
+          ].map(([name, href]) => (
+            <a href={href} key={href} onClick={() => setMenuOpen(false)}>
+              {name}
+              <ArrowUpRight size={18} />
+            </a>
+          ))}
         </nav>
       )}
       <main id="main">
@@ -889,6 +901,13 @@ export default function Landing() {
               <ArrowUpRight size={14} />
             </a>
           </div>
+          <div>
+            <p className="eyebrow">POLICIES</p>
+            <a href="/shipping-policy">Shipping</a>
+            <a href="/returns-and-refunds">Returns &amp; Refunds</a>
+            <a href="/privacy-policy">Privacy</a>
+            <a href="/terms-of-service">Terms of Service</a>
+          </div>
         </div>
         <div className="footer-map">
           <p className="eyebrow">FIND US</p>
@@ -906,7 +925,6 @@ export default function Landing() {
           <span>
             © {new Date().getFullYear()} The Sparkle Bubbly. Celebrate beautifully. Sip inclusively.
           </span>
-          <button onClick={() => setPrivacy(true)}>Privacy notice</button>
           <a href="#home">BACK TO TOP ↑</a>
         </div>
       </footer>
