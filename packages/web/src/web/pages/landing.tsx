@@ -464,6 +464,7 @@ export default function Landing() {
           <a href="#collection">The collection</a>
           <a href="#story">Our story</a>
           <a href="/weddings-events">Weddings &amp; events</a>
+          <a href="/recipes-and-pairings">Recipes &amp; pairings</a>
         </nav>
         <Brand />
         <div className="nav-right">
@@ -496,6 +497,7 @@ export default function Landing() {
             ["For every occasion", "occasions"],
             ["Get in touch", "contact"],
             ["Weddings & events", "/weddings-events"],
+            ["Recipes & pairings", "/recipes-and-pairings"],
           ].map(([name, id]) => (
             <a
               href={id.startsWith("/") ? id : `#${id}`}
@@ -818,6 +820,10 @@ export default function Landing() {
                 </a>
               ))}
             </div>
+            <a className="text-link occasion-recipes-link" href="/recipes-and-pairings">
+              Looking for serving ideas? See recipes and pairings
+              <ArrowUpRight size={14} />
+            </a>
             <WhatsAppLink text="Let’s plan your perfect pour" />
           </div>
         </section>
@@ -889,6 +895,7 @@ export default function Landing() {
             <a href="#estimator">Flute &amp; case estimator</a>
             <a href="#occasions">For every occasion</a>
             <a href="/weddings-events">Weddings &amp; events</a>
+            <a href="/recipes-and-pairings">Recipes &amp; pairings</a>
             <a href="#faq">Questions & answers</a>
           </div>
           <div>
