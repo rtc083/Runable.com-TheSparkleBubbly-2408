@@ -303,8 +303,8 @@
 @media (max-width: 900px) and (min-width: 761px) {
   .nav-left,
   .nav-right {
-    gap: 12px;
-    font-size: 11px;
+    gap: 10px;
+    font-size: 10px;
   }
 }
 @media (max-width: 760px) {

@@ -177,6 +177,10 @@ export default function Weddings() {
             </a>
             .
           </p>
+          <p>
+            Looking for serving ideas? Read our{" "}
+            <a href="/recipes-and-pairings">recipes and food pairings</a>.
+          </p>
         </section>
 
         <section className="events-section" aria-labelledby="events-how-much">
@@ -270,6 +274,8 @@ export default function Weddings() {
           <a href="/">Shop</a>
           <a href="/#collection">The collection</a>
           <a href="/#estimator">Flute &amp; case estimator</a>
+          <a href="/recipes-and-pairings">Recipes &amp; pairings</a>
+          <a href="/faq">FAQs</a>
           <a href="/shipping-policy">Shipping</a>
           <a href="/returns-and-refunds">Returns &amp; Refunds</a>
           <a href="/privacy-policy">Privacy</a>

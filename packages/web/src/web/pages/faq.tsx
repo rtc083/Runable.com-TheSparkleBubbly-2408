@@ -41,6 +41,12 @@ export default function Faq() {
             Quick answers about our range, case sizes, events, delivery and serving. Still unsure?
             Send us a message on WhatsApp and we will help you choose.
           </p>
+          <p>
+            <a className="text-link" href="/recipes-and-pairings">
+              Looking for serving ideas? See recipes and pairings
+              <ArrowUpRight size={14} />
+            </a>
+          </p>
           <div className="events-actions">
             <a
               className="button button-dark"
@@ -96,6 +102,7 @@ export default function Faq() {
           <a href="/#collection">The collection</a>
           <a href="/#estimator">Flute &amp; case estimator</a>
           <a href="/weddings-events">Weddings &amp; events</a>
+          <a href="/recipes-and-pairings">Recipes &amp; pairings</a>
           <a href="/shipping-policy">Shipping</a>
           <a href="/returns-and-refunds">Returns &amp; Refunds</a>
           <a href="/privacy-policy">Privacy</a>
