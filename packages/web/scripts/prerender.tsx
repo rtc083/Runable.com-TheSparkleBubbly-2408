@@ -1,14 +1,71 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { renderToString } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Landing from "../src/web/pages/landing";
-const path = resolve(import.meta.dir, "../dist/index.html");
+import Legal from "../src/web/pages/legal";
+
+const dist = resolve(import.meta.dir, "../dist");
+const path = resolve(dist, "index.html");
 const html = await readFile(path, "utf8");
+const mount = '<div id="root"></div>';
 const markup = renderToString(
   <QueryClientProvider client={new QueryClient()}>
     <Landing />
   </QueryClientProvider>,
 );
-await writeFile(path, html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`));
+await writeFile(path, html.replace(mount, `<div id="root">${markup}</div>`));
 console.log("Pre-rendered landing content for crawling without JavaScript.");
+
+const legalPages = [
+  {
+    route: "/terms-of-service",
+    kind: "terms",
+    title: "Terms of Service | The Sparkle Bubbly",
+    description: "Terms of service for The Sparkle Bubbly website: products, indicative prices, ordering on Take App, delivery, returns and contact details.",
+  },
+  {
+    route: "/shipping-policy",
+    kind: "shipping",
+    title: "Shipping & Delivery | The Sparkle Bubbly South Africa",
+    description: "Shipping and courier delivery information for The Sparkle Bubbly, based in Cape Town, South Africa.",
+  },
+  {
+    route: "/returns-and-refunds",
+    kind: "returns",
+    title: "Returns & Refunds | The Sparkle Bubbly",
+    description: "Returns, refunds and damaged order information for The Sparkle Bubbly.",
+  },
+  {
+    route: "/privacy-policy",
+    kind: "privacy",
+    title: "Privacy Notice | The Sparkle Bubbly",
+    description: "Privacy notice for The Sparkle Bubbly: what we collect, how your details are used, your choices and third-party services.",
+  },
+] as const;
+
+for (const p of legalPages) {
+  const pageMarkup = renderToString(<Legal kind={p.kind} />);
+  const pageHtml = html
+    .replace(mount, `<div id="root">${pageMarkup}</div>`)
+    .replace(
+      /<title>[^<]*<\/title>/,
+      `<title>${p.title}</title>`,
+    )
+    .replace(
+      /<meta name="description" content="[^"]*" \/>/,
+      `<meta name="description" content="${p.description}" />`,
+    )
+    .replace(
+      /<meta property="og:title" content="[^"]*" \/>/,
+      `<meta property="og:title" content="${p.title}" />`,
+    )
+    .replace(
+      /<link rel="canonical" href="[^"]*" \/>/,
+      `<link rel="canonical" href="https://sparkle-bubbly.co.za${p.route}" />`,
+    );
+  const outDir = resolve(dist, p.route.slice(1));
+  await mkdir(outDir, { recursive: true });
+  await writeFile(resolve(outDir, "index.html"), pageHtml);
+  console.log(`Pre-rendered ${p.route}`);
+}
