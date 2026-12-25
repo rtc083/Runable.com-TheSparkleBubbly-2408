@@ -135,7 +135,11 @@ export default function About() {
         <section className="events-cta" aria-labelledby="about-cta">
           <h2 id="about-cta">Talk to us.</h2>
           <p>
-            Email <a href={`mailto:${email}`}>{email}</a> or WhatsApp +27 64 577 6111.
+            Email{" "}
+            <a href={`mailto:${email}`}>
+              <Mail size={15} /> {email}
+            </a>{" "}
+            or WhatsApp +27 64 577 6111.
           </p>
           <div className="events-actions">
             <a
