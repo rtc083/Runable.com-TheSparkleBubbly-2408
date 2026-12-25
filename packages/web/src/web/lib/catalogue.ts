@@ -10,7 +10,9 @@ export const products = [
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
-    image: "mcgregor-red.png",
+    image: "mcgregor-red.webp",
+    width: 289,
+    height: 1158,
     tone: "rose",
     description:
       "Vibrant red grape character and celebratory bubbles. A thoughtful pour for dinner tables and milestone moments.",
@@ -22,7 +24,9 @@ export const products = [
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
-    image: "mcgregor-white.png",
+    image: "mcgregor-white.webp",
+    width: 285,
+    height: 1158,
     tone: "champagne",
     description:
       "Fresh white grape sparkle with an elegant profile. Welcome your guests with a beautifully chilled glass.",
@@ -34,7 +38,9 @@ export const products = [
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
-    image: "ashton-red.png",
+    image: "ashton-red.webp",
+    width: 145,
+    height: 550,
     tone: "pink",
     description:
       "A champagne-style presentation for red grape refreshment. Made for gifting, receptions and inclusive toasts.",
@@ -46,7 +52,9 @@ export const products = [
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
-    image: "ashton-white.png",
+    image: "ashton-white.webp",
+    width: 143,
+    height: 542,
     tone: "cream",
     description:
       "A luminous white grape pour with delicate bubbles, beautifully presented for daytime celebrations.",
@@ -59,6 +67,8 @@ export const products = [
     price: 165,
     type: "portable",
     image: "red-bottle.png",
+    width: 127,
+    height: 463,
     tone: "pink",
     description:
       "Still red grape juice in an easy-to-carry glass bottle. For the picnic basket, welcome bag and everyday pause.",
@@ -71,6 +81,8 @@ export const products = [
     price: 155,
     type: "portable",
     image: "red-can.png",
+    width: 128,
+    height: 331,
     tone: "rose",
     description:
       "Red grape sparkle in a convenient single-serve can. Ready for relaxed entertaining and chilled refreshment.",
