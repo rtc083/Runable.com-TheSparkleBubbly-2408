@@ -372,6 +372,9 @@ function Estimator({ onAdd }: { onAdd: (id: string, cases: number) => void }) {
             Add recommended bundle to bag
             <ShoppingBag size={18} />
           </button>
+          <a className="estimator-link" href="/weddings-events">
+            Planning a wedding? See our weddings and events page
+          </a>
         </div>
       </div>
     </section>
@@ -460,6 +463,7 @@ export default function Landing() {
         <nav className="nav-left" aria-label="Main navigation">
           <a href="#collection">The collection</a>
           <a href="#story">Our story</a>
+          <a href="/weddings-events">Weddings &amp; events</a>
         </nav>
         <Brand />
         <div className="nav-right">
@@ -491,8 +495,13 @@ export default function Landing() {
             ["Flute & case estimator", "estimator"],
             ["For every occasion", "occasions"],
             ["Get in touch", "contact"],
+            ["Weddings & events", "/weddings-events"],
           ].map(([name, id]) => (
-            <a href={`#${id}`} key={id} onClick={() => setMenuOpen(false)}>
+            <a
+              href={id.startsWith("/") ? id : `#${id}`}
+              key={id}
+              onClick={() => setMenuOpen(false)}
+            >
               {name}
               <ArrowUpRight size={18} />
             </a>
@@ -789,11 +798,15 @@ export default function Landing() {
                 ],
               ].map(([n, t, d]) => (
                 <a
-                  href={whatsapp(
-                    `Hello! I would like to enquire about grape juice for ${t.toLowerCase()}.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={
+                    n === "01"
+                      ? "/weddings-events"
+                      : whatsapp(
+                          `Hello! I would like to enquire about grape juice for ${t.toLowerCase()}.`,
+                        )
+                  }
+                  target={n === "01" ? undefined : "_blank"}
+                  rel={n === "01" ? undefined : "noopener noreferrer"}
                   key={n}
                 >
                   <span>{n}</span>
@@ -871,6 +884,7 @@ export default function Landing() {
             <a href="#story">Our story</a>
             <a href="#estimator">Flute &amp; case estimator</a>
             <a href="#occasions">For every occasion</a>
+            <a href="/weddings-events">Weddings &amp; events</a>
             <a href="#faq">Questions & answers</a>
           </div>
           <div>
