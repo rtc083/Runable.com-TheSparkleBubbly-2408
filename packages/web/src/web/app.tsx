@@ -4,6 +4,7 @@ import Legal from "./pages/legal";
 import Weddings from "./pages/weddings";
 import Faq from "./pages/faq";
 import Recipes from "./pages/recipes";
+import About from "./pages/about";
 import { Provider } from "./components/provider";
 import { AgentFeedback } from "@runablehq/website-runtime";
 import "./footer-map.css";
@@ -25,6 +26,9 @@ function App() {
         </Route>
         <Route path="/recipes-and-pairings">
           <Recipes />
+        </Route>
+        <Route path="/about">
+          <About />
         </Route>
         <Route path="/terms-of-service">
           <Legal kind="terms" />
