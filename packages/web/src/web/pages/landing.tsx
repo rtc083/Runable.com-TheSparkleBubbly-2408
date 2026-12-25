@@ -554,25 +554,33 @@ export default function Landing() {
               <div className="plinth" />
               <img
                 className="hero-bottle ashton-bottle ashton-white-bottle"
-                src="/images/ashton-white.png"
+                src="/images/ashton-white.webp"
+                width={143}
+                height={542}
                 alt="Ashton Vintage alcohol-free sparkling white grape juice, cork-finished bottle"
                 fetchPriority="high"
               />
               <img
                 className="hero-bottle ashton-bottle ashton-red-bottle"
-                src="/images/ashton-red.png"
+                src="/images/ashton-red.webp"
+                width={145}
+                height={550}
                 alt="Ashton Vintage alcohol-free sparkling red grape juice, cork-finished bottle"
                 fetchPriority="high"
               />
               <img
                 className="hero-bottle white-bottle"
-                src="/images/mcgregor-white.png"
+                src="/images/mcgregor-white.webp"
+                width={285}
+                height={1158}
                 alt="McGregor Winery alcohol-free sparkling white grape juice, cork-finished bottle"
                 fetchPriority="high"
               />
               <img
                 className="hero-bottle red-bottle"
-                src="/images/mcgregor-red.png"
+                src="/images/mcgregor-red.webp"
+                width={289}
+                height={1158}
                 alt="McGregor Winery alcohol-free sparkling red grape juice, cork-finished bottle"
                 fetchPriority="high"
               />
@@ -696,6 +704,8 @@ export default function Landing() {
                     </span>
                     <img
                       src={`/images/${p.image}`}
+                      width={p.width}
+                      height={p.height}
                       alt={`${p.brand} ${p.name}, ${p.size}`}
                       loading="lazy"
                     />
@@ -742,6 +752,8 @@ export default function Landing() {
           <div className="occasion-image">
             <img
               src="/images/celebration.jpg"
+              width={1700}
+              height={1133}
               alt="Illustrative outdoor celebration table with flowers, candles and elegant glassware"
               loading="lazy"
             />
@@ -972,7 +984,12 @@ export default function Landing() {
                 .filter((p) => cart[p.id])
                 .map((p) => (
                   <div className="cart-item" key={p.id}>
-                    <img src={`/images/${p.image}`} alt={p.name} />
+                    <img
+                      src={`/images/${p.image}`}
+                      width={p.width}
+                      height={p.height}
+                      alt={p.name}
+                    />
                     <div>
                       <p className="eyebrow">{p.brand}</p>
                       <h3>{p.name}</h3>
@@ -1045,7 +1062,12 @@ export default function Landing() {
         {selected && (
           <div className="product-modal">
             <div className={`product-image ${selected.tone}`}>
-              <img src={`/images/${selected.image}`} alt={`${selected.brand} ${selected.name}`} />
+              <img
+                src={`/images/${selected.image}`}
+                width={selected.width}
+                height={selected.height}
+                alt={`${selected.brand} ${selected.name}`}
+              />
             </div>
             <div>
               <p className="eyebrow">{selected.brand}</p>
