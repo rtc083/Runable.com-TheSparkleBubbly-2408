@@ -896,6 +896,7 @@ export default function Landing() {
             <a href="#occasions">For every occasion</a>
             <a href="/weddings-events">Weddings &amp; events</a>
             <a href="/recipes-and-pairings">Recipes &amp; pairings</a>
+            <a href="/about">About The Sparkle Bubbly</a>
             <a href="#faq">Questions & answers</a>
           </div>
           <div>
