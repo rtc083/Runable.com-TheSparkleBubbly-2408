@@ -53,16 +53,24 @@ for (const p of legalPages) {
       `<title>${p.title}</title>`,
     )
     .replace(
-      /<meta name="description" content="[^"]*" \/>/,
+      /<meta name="description" content="[^"]*"\s*\/?>/,
       `<meta name="description" content="${p.description}" />`,
     )
     .replace(
-      /<meta property="og:title" content="[^"]*" \/>/,
+      /<meta property="og:title" content="[^"]*"\s*\/?>/,
       `<meta property="og:title" content="${p.title}" />`,
     )
     .replace(
-      /<link rel="canonical" href="[^"]*" \/>/,
+      /<meta property="og:description" content="[^"]*"\s*\/?>/,
+      `<meta property="og:description" content="${p.description}" />`,
+    )
+    .replace(
+      /<link rel="canonical" href="[^"]*"\s*\/?>/,
       `<link rel="canonical" href="https://sparkle-bubbly.co.za${p.route}" />`,
+    )
+    .replace(
+      /<meta property="og:url" content="[^"]*"\s*\/?>/,
+      `<meta property="og:url" content="https://sparkle-bubbly.co.za${p.route}" />`,
     );
   const outDir = resolve(dist, p.route.slice(1));
   await mkdir(outDir, { recursive: true });
