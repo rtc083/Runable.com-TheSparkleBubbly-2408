@@ -1579,6 +1579,7 @@ svg {
     max-width: 440px;
     margin: 19px auto 20px;
     line-height: 0.98;
+    text-wrap: wrap;
   }
   .hero-caption {
     font-size: 9px;
@@ -2064,7 +2065,7 @@ svg {
 }
 @media (max-width: 380px) {
   .hero h1 {
-    font-size: 39px;
+    font-size: 37px;
   }
   .hero-stage {
     padding: 28px 22px;
