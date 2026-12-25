@@ -3,6 +3,7 @@ import Index from "./pages/index";
 import Legal from "./pages/legal";
 import Weddings from "./pages/weddings";
 import Faq from "./pages/faq";
+import Recipes from "./pages/recipes";
 import { Provider } from "./components/provider";
 import { AgentFeedback } from "@runablehq/website-runtime";
 import "./footer-map.css";
@@ -21,6 +22,9 @@ function App() {
         </Route>
         <Route path="/faq">
           <Faq />
+        </Route>
+        <Route path="/recipes-and-pairings">
+          <Recipes />
         </Route>
         <Route path="/terms-of-service">
           <Legal kind="terms" />
