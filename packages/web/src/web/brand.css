@@ -297,9 +297,13 @@ svg {
   font-size: 11px;
 }
 .hero h1 {
-  font-size: clamp(65px, 7.9vw, 114px);
+  font-size: clamp(54px, 6vw, 86px);
   margin: 20px 0 25px;
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: balance;
+}
+.hero h1 em {
+  display: block;
 }
 .hero-caption {
   display: flex;
@@ -1403,7 +1407,7 @@ svg {
     gap: 20px;
   }
   .hero h1 {
-    font-size: 7.5vw;
+    font-size: 6vw;
   }
   .hero-stage {
     min-height: 510px;
@@ -1571,14 +1575,10 @@ svg {
     letter-spacing: 0.11em;
   }
   .hero h1 {
-    font-size: 58px;
-    white-space: normal;
+    font-size: 44px;
     max-width: 440px;
     margin: 19px auto 20px;
-    line-height: 0.95;
-  }
-  .hero h1 em {
-    display: block;
+    line-height: 0.98;
   }
   .hero-caption {
     font-size: 9px;
@@ -2064,7 +2064,7 @@ svg {
 }
 @media (max-width: 380px) {
   .hero h1 {
-    font-size: 51px;
+    font-size: 39px;
   }
   .hero-stage {
     padding: 28px 22px;
