@@ -1,0 +1,134 @@
+/* Four cork-finish 750 ml bottles in the hero. All positions are centre-based:
+   the bottles sit on four evenly spaced slots, mirrored around the group centre. */
+.ashton-bottle {
+  z-index: 1;
+  width: 108px;
+  filter: drop-shadow(11px 16px 13px #6e48253d);
+  opacity: 0.97;
+}
+.ashton-white-bottle {
+  left: calc(26.1% - 54px);
+  height: 360px;
+  bottom: 72px;
+  transform: rotate(-13deg);
+}
+.ashton-red-bottle {
+  left: calc(84.9% - 54px);
+  height: 360px;
+  bottom: 72px;
+  transform: rotate(13deg);
+}
+.white-bottle {
+  left: calc(45.7% - 70px);
+  height: 409px;
+  bottom: 66px;
+  transform: rotate(-9deg);
+}
+.red-bottle {
+  left: calc(65.3% - 70px);
+  height: 465px;
+  bottom: 61px;
+  transform: rotate(9deg);
+}
+@media (min-width: 1500px) {
+  .ashton-bottle {
+    width: 122px;
+  }
+  .ashton-white-bottle {
+    left: calc(26.1% - 61px);
+    height: 420px;
+    bottom: 80px;
+  }
+  .ashton-red-bottle {
+    left: calc(84.9% - 61px);
+    height: 420px;
+    bottom: 80px;
+  }
+  .white-bottle {
+    height: 470px;
+  }
+  .red-bottle {
+    height: 515px;
+  }
+}
+@media (max-width: 1100px) {
+  .ashton-bottle {
+    width: 68px;
+  }
+  .ashton-white-bottle {
+    left: calc(25% - 34px);
+    height: 230px;
+    bottom: 52px;
+  }
+  .ashton-red-bottle {
+    left: calc(82% - 34px);
+    height: 235px;
+    bottom: 50px;
+  }
+  .white-bottle {
+    left: calc(44% - 50px);
+    width: 100px;
+    height: 300px;
+    bottom: 46px;
+  }
+  .red-bottle {
+    left: calc(63% - 50px);
+    width: 100px;
+    height: 325px;
+    bottom: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .ashton-bottle {
+    width: 66px;
+  }
+  .ashton-white-bottle {
+    left: calc(19.2% - 33px);
+    height: 225px;
+    bottom: 50px;
+  }
+  .ashton-red-bottle {
+    left: calc(80.8% - 33px);
+    height: 225px;
+    bottom: 50px;
+  }
+  .white-bottle {
+    left: calc(39.7% - 46px);
+    width: 92px;
+    height: 285px;
+    bottom: 38px;
+  }
+  .red-bottle {
+    left: calc(60.3% - 46px);
+    width: 92px;
+    height: 310px;
+    bottom: 38px;
+  }
+}
+@media (max-width: 380px) {
+  .ashton-bottle {
+    width: 56px;
+  }
+  .ashton-white-bottle {
+    left: calc(19.2% - 28px);
+    height: 195px;
+    bottom: 44px;
+  }
+  .ashton-red-bottle {
+    left: calc(80.8% - 28px);
+    height: 195px;
+    bottom: 44px;
+  }
+  .white-bottle {
+    left: calc(39.7% - 40px);
+    width: 80px;
+    height: 255px;
+    bottom: 34px;
+  }
+  .red-bottle {
+    left: calc(60.3% - 40px);
+    width: 80px;
+    height: 280px;
+    bottom: 34px;
+  }
+}

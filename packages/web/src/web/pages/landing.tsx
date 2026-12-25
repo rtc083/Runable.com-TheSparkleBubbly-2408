@@ -255,6 +255,129 @@ function Contact({ onPrivacy }: { onPrivacy: () => void }) {
   );
 }
 
+const celebrationFormats = [
+  { label: "Wedding toast", flutes: 1 },
+  { label: "Dinner pairing", flutes: 2.5 },
+  { label: "Corporate gala", flutes: 3 },
+  { label: "Brunch", flutes: 2 },
+] as const;
+const pours = [
+  { id: "mcgregor-white", label: "Sparkling white" },
+  { id: "mcgregor-red", label: "Sparkling red" },
+] as const;
+
+function Estimator({ onAdd }: { onAdd: (id: string, cases: number) => void }) {
+  const [guests, setGuests] = useState(120);
+  const [flutes, setFlutes] = useState(1);
+  const [pour, setPour] = useState<string>("mcgregor-white");
+  const bottles = Math.ceil((guests * flutes) / 5);
+  const cases = Math.ceil(bottles / 6);
+  const price = products.find((p) => p.id === pour)?.price ?? 450;
+  return (
+    <section className="estimator" id="estimator" aria-labelledby="estimator-title">
+      <div className="estimator-grid">
+        <div className="estimator-controls">
+          <p className="eyebrow">02 // EVENT PLANNING</p>
+          <h2 id="estimator-title">
+            Interactive Flute &amp; <em>Case Estimator</em>
+          </h2>
+          <p className="estimator-intro">
+            Calculate the number of 750 ml bottles and 6-bottle cases for your wedding toast,
+            corporate gala or private celebration.
+          </p>
+          <div className="estimator-field">
+            <div className="estimator-field-head">
+              <label htmlFor="guest-slider">Guest count</label>
+              <output className="estimator-guest-value" htmlFor="guest-slider">
+                {guests >= 500 ? "500+ Guests" : `${guests} Guests`}
+              </output>
+            </div>
+            <input
+              className="estimator-slider"
+              id="guest-slider"
+              type="range"
+              min={10}
+              max={500}
+              step={10}
+              value={guests}
+              onChange={(e) => setGuests(Number(e.target.value))}
+            />
+            <div className="estimator-scale" aria-hidden="true">
+              <span>10 Guests</span>
+              <span>250 Guests</span>
+              <span>500+ Guests</span>
+            </div>
+          </div>
+          <div className="estimator-format">
+            <p id="format-label">Celebration format</p>
+            <div
+              className="estimator-formats"
+              role="group"
+              aria-labelledby="format-label"
+            >
+              {celebrationFormats.map((f) => (
+                <button
+                  key={f.label}
+                  type="button"
+                  aria-pressed={flutes === f.flutes}
+                  onClick={() => setFlutes(f.flutes)}
+                >
+                  <span>{f.label}</span>
+                  <span>
+                    {f.flutes} {f.flutes === 1 ? "Flute" : "Flutes"} / Guest
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="estimator-output" aria-live="polite">
+          <p className="estimator-output-label">
+            <span aria-hidden="true">✧</span> Recommended allocation
+          </p>
+          <div className="estimator-stats">
+            <div className="estimator-stat">
+              <span>750 ml bottles</span>
+              <strong>{bottles}</strong>
+            </div>
+            <div className="estimator-stat">
+              <span>6-bottle cases</span>
+              <strong>{cases}</strong>
+            </div>
+          </div>
+          <p className="estimator-note">
+            Based on 5 ceremonial flutes per 750 ml bottle (150 ml pour). Includes a
+            chilled-service buffer.
+          </p>
+          <div className="estimator-pour">
+            <span>Choose your pour</span>
+            <div role="group" aria-label="Sparkling pour">
+              {pours.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={pour === p.id}
+                  onClick={() => setPour(p.id)}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="estimator-total">
+            <span>Indicative bundle price</span>
+            <strong>{money(cases * price)}</strong>
+          </div>
+          <button className="estimator-add" type="button" onClick={() => onAdd(pour, cases)}>
+            Add recommended bundle to bag
+            <ShoppingBag size={18} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Landing() {
   const [cart, setCart] = useState<Record<string, number>>({});
   const [loaded, setLoaded] = useState(false);
@@ -301,6 +424,14 @@ export default function Landing() {
     change(id, 1);
     setToast("A little sparkle, added to your bag.");
   }
+  function addBundle(id: string, cases: number) {
+    setCart((c) => ({ ...c, [id]: Math.min(99, (c[id] || 0) + cases) }));
+    setCopied(false);
+    const p = products.find((x) => x.id === id);
+    setToast(
+      `${cases} × 6-bottle ${p ? `${p.brand} ${p.name}` : "celebrations"} added to your bag.`,
+    );
+  }
   const summary =
     products
       .filter((p) => cart[p.id])
@@ -332,6 +463,7 @@ export default function Landing() {
         </nav>
         <Brand />
         <div className="nav-right">
+          <a href="#estimator">Flute estimator</a>
           <a href="#occasions">For every occasion</a>
           <button
             className="bag-button"
@@ -356,6 +488,7 @@ export default function Landing() {
           {[
             ["The collection", "collection"],
             ["Our story", "story"],
+            ["Flute & case estimator", "estimator"],
             ["For every occasion", "occasions"],
             ["Get in touch", "contact"],
           ].map(([name, id]) => (
@@ -399,7 +532,7 @@ export default function Landing() {
             </div>
             <div
               className="bottle-scene"
-              aria-label="McGregor Winery sparkling red and white grape juices"
+              aria-label="The Sparkle Bubbly celebration collection: McGregor Winery and Ashton Vintage sparkling red and white grape juices in cork-finish 750 ml bottles"
             >
               <div className="scene-orbit orbit-one" />
               <div className="scene-orbit orbit-two" />
@@ -407,6 +540,18 @@ export default function Landing() {
               <span className="scene-spark spark-two">✧</span>
               <span className="scene-spark spark-three">✦</span>
               <div className="plinth" />
+              <img
+                className="hero-bottle ashton-bottle ashton-white-bottle"
+                src="/images/ashton-white.png"
+                alt="Ashton Vintage alcohol-free sparkling white grape juice, cork-finished bottle"
+                fetchPriority="high"
+              />
+              <img
+                className="hero-bottle ashton-bottle ashton-red-bottle"
+                src="/images/ashton-red.png"
+                alt="Ashton Vintage alcohol-free sparkling red grape juice, cork-finished bottle"
+                fetchPriority="high"
+              />
               <img
                 className="hero-bottle white-bottle"
                 src="/images/mcgregor-white.png"
@@ -580,6 +725,7 @@ export default function Landing() {
             />
           </div>
         </section>
+        <Estimator onAdd={addBundle} />
         <section className="occasion section" id="occasions">
           <div className="occasion-image">
             <img
@@ -698,6 +844,7 @@ export default function Landing() {
             <p className="eyebrow">EXPLORE</p>
             <a href="#collection">The collection</a>
             <a href="#story">Our story</a>
+            <a href="#estimator">Flute &amp; case estimator</a>
             <a href="#occasions">For every occasion</a>
             <a href="#faq">Questions & answers</a>
           </div>
