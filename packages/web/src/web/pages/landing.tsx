@@ -846,6 +846,10 @@ export default function Landing() {
               <br />
               We’re always happy to help.
             </p>
+            <a className="text-link" href="/faq">
+              See all questions and answers
+              <ArrowUpRight size={14} />
+            </a>
             <WhatsAppLink text="Ask us on WhatsApp" />
           </div>
           <div className="faq-list">
