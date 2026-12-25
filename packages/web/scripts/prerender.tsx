@@ -7,6 +7,7 @@ import Legal from "../src/web/pages/legal";
 import Weddings, { weddingMeta } from "../src/web/pages/weddings";
 import Faq, { faqMeta } from "../src/web/pages/faq";
 import Recipes, { recipesMeta } from "../src/web/pages/recipes";
+import About, { aboutMeta } from "../src/web/pages/about";
 import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
@@ -228,3 +229,37 @@ const recipesHtml = withPageSchema(
 await mkdir(resolve(dist, "recipes-and-pairings"), { recursive: true });
 await writeFile(resolve(dist, "recipes-and-pairings", "index.html"), recipesHtml);
 console.log("Pre-rendered /recipes-and-pairings");
+
+const aboutMarkup = renderToString(<About />);
+const aboutBaseHtml = html
+  .replace(mount, `<div id="root">${aboutMarkup}</div>`)
+  .replace(/<title>[^<]*<\/title>/, `<title>${aboutMeta.title}</title>`)
+  .replace(
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${aboutMeta.description}" />`,
+  )
+  .replace(
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${aboutMeta.title}" />`,
+  )
+  .replace(
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${aboutMeta.description}" />`,
+  )
+  .replace(
+    /<link rel="canonical" href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="https://sparkle-bubbly.co.za/about" />`,
+  )
+  .replace(
+    /<meta property="og:url" content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="https://sparkle-bubbly.co.za/about" />`,
+  );
+const aboutHtml = withPageSchema(
+  aboutBaseHtml,
+  "/about",
+  aboutMeta.title,
+  aboutMeta.description,
+);
+await mkdir(resolve(dist, "about"), { recursive: true });
+await writeFile(resolve(dist, "about", "index.html"), aboutHtml);
+console.log("Pre-rendered /about");
