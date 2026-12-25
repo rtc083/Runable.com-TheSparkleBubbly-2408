@@ -6,7 +6,7 @@ import Landing from "../src/web/pages/landing";
 import Legal from "../src/web/pages/legal";
 import Weddings, { weddingFaqs, weddingMeta } from "../src/web/pages/weddings";
 import Faq, { faqMeta } from "../src/web/pages/faq";
-import Recipes, { recipeFaqs, recipesMeta } from "../src/web/pages/recipes";
+import Recipes, { recipesMeta } from "../src/web/pages/recipes";
 import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
@@ -28,9 +28,7 @@ const faqSchema = {
   })),
 };
 const faqScript = `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, "\\u003c")}</script>`;
-const landingHtml = html
-  .replace(mount, `<div id="root">${markup}</div>`)
-  .replace("</head>", `${faqScript}\n</head>`);
+const landingHtml = html.replace(mount, `<div id="root">${markup}</div>`);
 await writeFile(path, landingHtml);
 console.log("Pre-rendered landing content for crawling without JavaScript.");
 
@@ -163,16 +161,6 @@ await mkdir(resolve(dist, "faq"), { recursive: true });
 await writeFile(resolve(dist, "faq", "index.html"), faqPageHtml);
 console.log("Pre-rendered /faq");
 
-const recipesFaqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: recipeFaqs.map(([question, answer]) => ({
-    "@type": "Question",
-    name: question,
-    acceptedAnswer: { "@type": "Answer", text: answer },
-  })),
-};
-const recipesFaqScript = `<script type="application/ld+json">${JSON.stringify(recipesFaqSchema).replace(/</g, "\\u003c")}</script>`;
 const recipesMarkup = renderToString(<Recipes />);
 const recipesHtml = html
   .replace(mount, `<div id="root">${recipesMarkup}</div>`)
@@ -196,8 +184,7 @@ const recipesHtml = html
   .replace(
     /<meta property="og:url" content="[^"]*"\s*\/?>/,
     `<meta property="og:url" content="https://sparkle-bubbly.co.za/recipes-and-pairings" />`,
-  )
-  .replace("</head>", `${recipesFaqScript}\n</head>`);
+  );
 await mkdir(resolve(dist, "recipes-and-pairings"), { recursive: true });
 await writeFile(resolve(dist, "recipes-and-pairings", "index.html"), recipesHtml);
 console.log("Pre-rendered /recipes-and-pairings");
