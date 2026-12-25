@@ -6,6 +6,7 @@ import { AgentFeedback } from "@runablehq/website-runtime";
 import "./footer-map.css";
 import "./estimator.css";
 import "./hero-collection.css";
+import "./hero-heading.css";
 
 function App() {
   return (

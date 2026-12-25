@@ -516,7 +516,8 @@ export default function Landing() {
           <div className="hero-heading">
             <p className="eyebrow">ALCOHOL-FREE SPARKLING GRAPE JUICE · CAPE TOWN</p>
             <h1>
-              Life deserves <em>a little sparkle.</em>
+              Sparkling grape juice in Cape Town,{" "}
+              <em>for life’s little sparkles.</em>
             </h1>
             <div className="hero-caption">
               <span>All the celebration. None of the alcohol.</span>
