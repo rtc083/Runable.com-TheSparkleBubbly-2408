@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Landing from "../src/web/pages/landing";
 import Legal from "../src/web/pages/legal";
+import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
 const path = resolve(dist, "index.html");
@@ -14,7 +15,20 @@ const markup = renderToString(
     <Landing />
   </QueryClientProvider>,
 );
-await writeFile(path, html.replace(mount, `<div id="root">${markup}</div>`));
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+const faqScript = `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, "\\u003c")}</script>`;
+const landingHtml = html
+  .replace(mount, `<div id="root">${markup}</div>`)
+  .replace("</head>", `${faqScript}\n</head>`);
+await writeFile(path, landingHtml);
 console.log("Pre-rendered landing content for crawling without JavaScript.");
 
 const legalPages = [
