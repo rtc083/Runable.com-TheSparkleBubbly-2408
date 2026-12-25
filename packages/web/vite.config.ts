@@ -5,6 +5,7 @@ import path from "path";
 import runableAnalyticsPlugin from "./vite/__plugins/runable-analytics-plugin";
 import honoDevPlugin from "./vite/__plugins/hono-dev-plugin";
 import assetOptimizerPlugin from "./vite/__plugins/asset-optimizer-plugin";
+import webpImagesPlugin from "./vite/__plugins/webp-images-plugin";
 import ports from "../../__ports.cjs";
 
 const root = path.resolve(__dirname, "../..");
@@ -22,6 +23,7 @@ export default defineConfig(({ mode }) => {
       react(),
       runableAnalyticsPlugin(),
       tailwind(),
+      webpImagesPlugin(),
       assetOptimizerPlugin(),
     ],
     resolve: {
