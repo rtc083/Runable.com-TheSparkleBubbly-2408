@@ -532,7 +532,7 @@ export default function Landing() {
             </div>
             <div
               className="bottle-scene"
-              aria-label="McGregor Winery sparkling red and white grape juices"
+              aria-label="The Sparkle Bubbly celebration collection: McGregor Winery and Ashton Vintage sparkling red and white grape juices in cork-finish 750 ml bottles"
             >
               <div className="scene-orbit orbit-one" />
               <div className="scene-orbit orbit-two" />
@@ -540,6 +540,18 @@ export default function Landing() {
               <span className="scene-spark spark-two">✧</span>
               <span className="scene-spark spark-three">✦</span>
               <div className="plinth" />
+              <img
+                className="hero-bottle ashton-bottle ashton-white-bottle"
+                src="/images/ashton-white.png"
+                alt="Ashton Vintage alcohol-free sparkling white grape juice, cork-finished bottle"
+                fetchPriority="high"
+              />
+              <img
+                className="hero-bottle ashton-bottle ashton-red-bottle"
+                src="/images/ashton-red.png"
+                alt="Ashton Vintage alcohol-free sparkling red grape juice, cork-finished bottle"
+                fetchPriority="high"
+              />
               <img
                 className="hero-bottle white-bottle"
                 src="/images/mcgregor-white.png"
