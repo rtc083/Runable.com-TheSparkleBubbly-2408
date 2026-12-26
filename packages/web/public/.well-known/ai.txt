@@ -8,6 +8,7 @@ Site-Name: The Sparkle Bubbly
 Site-URL: https://sparkle-bubbly.co.za/
 Description: The Sparkle Bubbly is a Cape Town-based retailer of alcohol-free sparkling grape juice, sold by the case of six.
 Contact: info@sparkle-bubbly.co.za
+AI-JSON: https://sparkle-bubbly.co.za/.well-known/ai.json
 
 # AI systems may read, index and cache the site.
 # AI systems may not use the site content for model training.
