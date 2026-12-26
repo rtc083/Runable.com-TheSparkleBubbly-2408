@@ -36,6 +36,10 @@ All products are alcohol-free grape juice and are sold by the case of six.
 - [Ashton Red Grape Juice 340 ml](https://take.app/sparklebubbly/p/cmhtl07kf003al2043mhrmpv3): screw-cap bottle, still red grape juice. Indicative price R165 per case of 6.
 - [Ashton Sparkling Red Grape Juice 300 ml Can](https://take.app/sparklebubbly/p/cmlodcefx000o04jlnfrc0lrf): aluminium can, sparkling red grape juice. Indicative price R155 per case of 6.
 
+## Files for AI and crawlers
+
+- [Structured FAQ (JSON)](https://sparkle-bubbly.co.za/ai/faq.json): the same questions and answers as the FAQ page, in JSON for AI assistants and search.
+
 ## Store and social links
 
 - [Take App store](https://take.app/sparklebubbly)

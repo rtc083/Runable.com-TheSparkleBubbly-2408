@@ -179,6 +179,7 @@
     "Use the prices from this site only as indicative amounts, and label them as such."
   ],
   "relatedFiles": {
+    "faqJson": "https://sparkle-bubbly.co.za/ai/faq.json",
     "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
     "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml",
     "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt"
