@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "A site-specific service description for AI assistants. No public standard defines this path or schema yet.",
   "name": "The Sparkle Bubbly",
   "url": "https://sparkle-bubbly.co.za/",
@@ -186,6 +186,7 @@
     "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml",
     "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt",
     "aiTxt": "https://sparkle-bubbly.co.za/.well-known/ai.txt",
-    "aiJson": "https://sparkle-bubbly.co.za/.well-known/ai.json"
+    "aiJson": "https://sparkle-bubbly.co.za/.well-known/ai.json",
+    "aiCatalog": "https://sparkle-bubbly.co.za/.well-known/ai-catalog.json"
   }
 }

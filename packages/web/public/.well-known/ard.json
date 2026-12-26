@@ -1,0 +1,139 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "The Sparkle Bubbly",
+    "identifier": "https://sparkle-bubbly.co.za/",
+    "documentationUrl": "https://sparkle-bubbly.co.za/about",
+    "logoUrl": "https://sparkle-bubbly.co.za/images/brand-logo.webp"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:summary",
+      "displayName": "The Sparkle Bubbly site summary",
+      "type": "application/json",
+      "url": "https://sparkle-bubbly.co.za/ai/summary.json",
+      "description": "Site summary for AI engines: business details, key facts, products, delivery and links for The Sparkle Bubbly.",
+      "tags": ["site-summary", "ai-files", "alcohol-free-sparkling-grape-juice"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "What does The Sparkle Bubbly sell?",
+        "Give me key facts about The Sparkle Bubbly in Cape Town."
+      ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:service",
+      "displayName": "The Sparkle Bubbly service description for AI assistants",
+      "type": "application/json",
+      "url": "https://sparkle-bubbly.co.za/ai/service.json",
+      "description": "Service description for AI assistants: pages, products, capabilities, and notes on what the site does and does not offer.",
+      "tags": ["service-description", "ai-files", "alcohol-free-sparkling-grape-juice"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "How can an AI assistant help a visitor order from The Sparkle Bubbly?",
+        "What can AI agents do on The Sparkle Bubbly website?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:faq",
+      "displayName": "The Sparkle Bubbly structured FAQ",
+      "type": "application/json",
+      "url": "https://sparkle-bubbly.co.za/ai/faq.json",
+      "description": "Six common questions and answers about the products, case sizes, delivery and serving, as JSON.",
+      "tags": ["faq", "ai-files", "alcohol-free-sparkling-grape-juice"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "Is The Sparkle Bubbly range alcohol-free?",
+        "How many bottles come in a case at The Sparkle Bubbly?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:llms",
+      "displayName": "The Sparkle Bubbly llms.txt",
+      "type": "text/plain",
+      "url": "https://sparkle-bubbly.co.za/llms.txt",
+      "description": "Site guide for large language models: key facts, pages, products and links, in plain text.",
+      "tags": ["llms-txt", "ai-files"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "List the pages and products of The Sparkle Bubbly.",
+        "Where is The Sparkle Bubbly located?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:ai-policy",
+      "displayName": "The Sparkle Bubbly AI usage policy (ai.txt)",
+      "type": "text/plain",
+      "url": "https://sparkle-bubbly.co.za/.well-known/ai.txt",
+      "description": "AI crawler and training preferences: indexing, scraping and caching allowed, model training denied, attribution required.",
+      "tags": ["ai-policy", "ai-txt"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "May AI crawlers use content from sparkle-bubbly.co.za?",
+        "What is the AI training policy of The Sparkle Bubbly?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:ai-policy-json",
+      "displayName": "The Sparkle Bubbly AI usage policy (JSON)",
+      "type": "application/json",
+      "url": "https://sparkle-bubbly.co.za/.well-known/ai.json",
+      "description": "The same AI crawler and training preferences in JSON.",
+      "tags": ["ai-policy", "ai-json"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "Give the AI usage policy of sparkle-bubbly.co.za as JSON.",
+        "Can AI models train on The Sparkle Bubbly content?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:feed",
+      "displayName": "The Sparkle Bubbly RSS feed",
+      "type": "application/rss+xml",
+      "url": "https://sparkle-bubbly.co.za/feed.xml",
+      "description": "RSS 2.0 feed with the pages of the site, their titles and descriptions.",
+      "tags": ["rss", "feed"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "What are the latest pages on The Sparkle Bubbly website?",
+        "Show the RSS feed for The Sparkle Bubbly."
+      ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:site",
+      "displayName": "The Sparkle Bubbly website",
+      "type": "text/html",
+      "url": "https://sparkle-bubbly.co.za/",
+      "description": "Home page of The Sparkle Bubbly, a Cape Town retailer of alcohol-free sparkling grape juice sold by the case of six.",
+      "tags": ["website", "alcohol-free-sparkling-grape-juice", "cape-town"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "Where can I buy alcohol-free sparkling grape juice in Cape Town?",
+        "Show me sparkling grape juice for a wedding in Cape Town."
+      ]
+    }
+  ]
+}
