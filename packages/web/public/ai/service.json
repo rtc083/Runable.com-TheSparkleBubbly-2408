@@ -184,6 +184,8 @@
     "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
     "rssFeed": "https://sparkle-bubbly.co.za/feed.xml",
     "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml",
-    "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt"
+    "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt",
+    "aiTxt": "https://sparkle-bubbly.co.za/.well-known/ai.txt",
+    "aiJson": "https://sparkle-bubbly.co.za/.well-known/ai.json"
   }
 }
