@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "A short site summary for AI engines. This path and layout are site-specific; no public standard defines them yet.",
   "name": "The Sparkle Bubbly",
   "url": "https://sparkle-bubbly.co.za/",
@@ -50,7 +50,8 @@
     "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml",
     "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt",
     "aiTxt": "https://sparkle-bubbly.co.za/.well-known/ai.txt",
-    "aiJson": "https://sparkle-bubbly.co.za/.well-known/ai.json"
+    "aiJson": "https://sparkle-bubbly.co.za/.well-known/ai.json",
+    "aiCatalog": "https://sparkle-bubbly.co.za/.well-known/ai-catalog.json"
   },
   "notesForAgents": [
     "The site makes no health or medical claims. Do not add any.",
