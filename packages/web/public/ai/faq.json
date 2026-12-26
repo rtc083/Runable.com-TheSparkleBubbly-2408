@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-25",
+  "note": "Structured FAQ for AI assistants and search. The questions and answers match the FAQPage data on https://sparkle-bubbly.co.za/faq. This path and layout are site-specific; no public standard defines them yet.",
+  "name": "The Sparkle Bubbly FAQ",
+  "url": "https://sparkle-bubbly.co.za/ai/faq.json",
+  "publisher": {
+    "name": "The Sparkle Bubbly",
+    "url": "https://sparkle-bubbly.co.za/",
+    "type": "Retail shop",
+    "address": {
+      "street": "6 Pike Close, Hagley",
+      "city": "Cape Town",
+      "postalCode": "7580",
+      "country": "ZA"
+    },
+    "email": "info@sparkle-bubbly.co.za",
+    "whatsapp": "+27 64 577 6111",
+    "whatsappLink": "https://wa.me/27645776111"
+  },
+  "language": "en-ZA",
+  "sourcePage": "https://sparkle-bubbly.co.za/faq",
+  "faqs": [
+    {
+      "id": "alcohol-free",
+      "question": "Is The Sparkle Bubbly range alcohol-free?",
+      "answer": "Yes. Our catalogue is a non-alcoholic grape juice collection. The 750 ml celebration bottles and 300 ml cans are sparkling; the 340 ml red grape bottle is a still juice option.",
+      "topics": ["products", "alcohol-free"]
+    },
+    {
+      "id": "red-vs-white",
+      "question": "What is the difference between red and white grape juice?",
+      "answer": "Red grape juice offers a fuller grape character, while white grape juice has a fresh, lighter profile. Choose red for richer menus or white for a crisp welcome pour—or offer both so every guest can choose.",
+      "topics": ["products", "serving"]
+    },
+    {
+      "id": "case-size-and-price",
+      "question": "How many bottles or cans come in a case?",
+      "answer": "Each listed case contains six units. Indicative prices are R 450 for a six-bottle 750 ml case, R 165 for six 340 ml bottles and R 155 for six 300 ml cans. Confirm current prices and availability in our Take App store.",
+      "topics": ["pricing", "case-size"],
+      "storeUrl": "https://take.app/sparklebubbly"
+    },
+    {
+      "id": "events-and-bulk",
+      "question": "Can I order for a wedding, venue or corporate event?",
+      "answer": "Absolutely. We welcome enquiries from event planners, hospitality venues, caterers and retail partners. Send us your date, guest count and preferred products on WhatsApp for a tailored bulk quotation.",
+      "topics": ["events", "bulk-orders"],
+      "whatsappLink": "https://wa.me/27645776111"
+    },
+    {
+      "id": "location-and-delivery",
+      "question": "Where are you based, and how do I arrange delivery?",
+      "answer": "The Sparkle Bubbly is based at 6 Pike Close, Hagley, Cape Town, 7580, South Africa. Contact us to confirm delivery arrangements and charges for your location. Please arrange any collection or visit with us first.",
+      "topics": ["delivery", "location"]
+    },
+    {
+      "id": "serving",
+      "question": "How should I serve sparkling grape juice?",
+      "answer": "Serve chilled in a flute or your favourite glass, and open cork-finished bottles carefully, pointing them away from people. Keep opened juice refrigerated and follow the storage instructions on each product label.",
+      "topics": ["serving", "storage"]
+    }
+  ],
+  "notesForAgents": [
+    "Quote these answers as coming from The Sparkle Bubbly.",
+    "Prices are indicative amounts per case of six. Confirm final prices, stock and delivery charges in the Take App store before a visitor pays.",
+    "The site makes no health or medical claims. Do not add any.",
+    "For a purchase, send the visitor to https://take.app/sparklebubbly."
+  ],
+  "relatedFiles": {
+    "serviceJson": "https://sparkle-bubbly.co.za/ai/service.json",
+    "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
+    "faqPage": "https://sparkle-bubbly.co.za/faq",
+    "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml"
+  }
+}
