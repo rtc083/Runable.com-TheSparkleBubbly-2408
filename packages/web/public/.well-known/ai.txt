@@ -1,0 +1,19 @@
+# ai.txt - AI usage preferences for The Sparkle Bubbly
+# This file follows draft-car-ai-txt-wellknown-00 for /.well-known/ai.txt.
+# That document is an Internet-Draft. No standards body has adopted it yet.
+# robots.txt (RFC 9309) still controls which URLs crawlers may fetch.
+
+Spec-Version: 1.0
+Site-Name: The Sparkle Bubbly
+Site-URL: https://sparkle-bubbly.co.za/
+Description: The Sparkle Bubbly is a Cape Town-based retailer of alcohol-free sparkling grape juice, sold by the case of six.
+Contact: info@sparkle-bubbly.co.za
+
+# AI systems may read, index and cache the site.
+# AI systems may not use the site content for model training.
+Training: deny
+Scraping: allow
+Indexing: allow
+Caching: allow
+
+Attribution: required
