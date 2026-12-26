@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { renderToString } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -12,6 +12,13 @@ import NotFound, { notFoundMeta } from "../src/web/pages/not-found";
 import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
+const assets = await readdir(resolve(dist, "assets"));
+// Pre-rendered pages start loading their own code chunk at the same time as
+// the main bundle, so the page does not blank while the chunk arrives.
+function preload(prefix: string): string {
+  const file = assets.find((name) => name.startsWith(`${prefix}-`) && name.endsWith(".js"));
+  return file ? `<link rel="modulepreload" crossorigin href="/assets/${file}" />\n` : "";
+}
 const path = resolve(dist, "index.html");
 const html = await readFile(path, "utf8");
 const mount = '<div id="root"></div>';
@@ -122,7 +129,10 @@ for (const p of legalPages) {
       /<meta property="og:url" content="[^"]*"\s*\/?>/,
       `<meta property="og:url" content="https://sparkle-bubbly.co.za${p.route}" />`,
     );
-  const pageHtml = withPageSchema(legalBaseHtml, p.route, p.title, p.description);
+  const pageHtml = withPageSchema(legalBaseHtml, p.route, p.title, p.description).replace(
+    "</head>",
+    `${preload("legal")}</head>`,
+  );
   const outDir = resolve(dist, p.route.slice(1));
   await mkdir(outDir, { recursive: true });
   await writeFile(resolve(outDir, "index.html"), pageHtml);
@@ -158,7 +168,7 @@ const weddingsHtml = withPageSchema(
   "/weddings-events",
   weddingMeta.title,
   weddingMeta.description,
-);
+).replace("</head>", `${preload("weddings")}</head>`);
 await mkdir(resolve(dist, "weddings-events"), { recursive: true });
 await writeFile(resolve(dist, "weddings-events", "index.html"), weddingsHtml);
 console.log("Pre-rendered /weddings-events");
@@ -192,7 +202,7 @@ const faqPageHtml = withPageSchema(
   "/faq",
   faqMeta.title,
   faqMeta.description,
-).replace("</head>", `${faqScript}\n</head>`);
+).replace("</head>", `${faqScript}\n${preload("faq")}</head>`);
 await mkdir(resolve(dist, "faq"), { recursive: true });
 await writeFile(resolve(dist, "faq", "index.html"), faqPageHtml);
 console.log("Pre-rendered /faq");
@@ -226,7 +236,7 @@ const recipesHtml = withPageSchema(
   "/recipes-and-pairings",
   recipesMeta.title,
   recipesMeta.description,
-);
+).replace("</head>", `${preload("recipes")}</head>`);
 await mkdir(resolve(dist, "recipes-and-pairings"), { recursive: true });
 await writeFile(resolve(dist, "recipes-and-pairings", "index.html"), recipesHtml);
 console.log("Pre-rendered /recipes-and-pairings");
@@ -260,7 +270,7 @@ const aboutHtml = withPageSchema(
   "/about",
   aboutMeta.title,
   aboutMeta.description,
-);
+).replace("</head>", `${preload("about")}</head>`);
 await mkdir(resolve(dist, "about"), { recursive: true });
 await writeFile(resolve(dist, "about", "index.html"), aboutHtml);
 console.log("Pre-rendered /about");
@@ -288,6 +298,7 @@ const notFoundHtml = html
   )
   .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "")
   .replace(/\s*<meta property="og:url" content="[^"]*"\s*\/?>/, "")
-  .replace(ldScript, "");
+  .replace(ldScript, "")
+  .replace("</head>", `${preload("not-found")}</head>`);
 await writeFile(resolve(dist, "404.html"), notFoundHtml);
 console.log("Pre-rendered 404.html");
