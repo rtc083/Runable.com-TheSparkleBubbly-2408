@@ -19,8 +19,22 @@ function preload(prefix: string): string {
   const file = assets.find((name) => name.startsWith(`${prefix}-`) && name.endsWith(".js"));
   return file ? `<link rel="modulepreload" crossorigin href="/assets/${file}" />\n` : "";
 }
+// Inline the entry stylesheet so the first render waits for no CSS request.
+// The CSS is about 12 KiB gzipped, so repeat visits lose cross-page caching.
+async function inlineStyles(source: string): Promise<string> {
+  const links = [
+    ...source.matchAll(/<link rel="stylesheet"[^>]*href="\/assets\/([^"]+\.css)"[^>]*>/g),
+  ];
+  let out = source;
+  for (const [tag, file] of links) {
+    const css = await readFile(resolve(dist, "assets", file), "utf8");
+    const style = `<style>${css.replace(/<\/style/gi, "<\\/style")}</style>`;
+    out = out.replace(tag, () => style);
+  }
+  return out;
+}
 const path = resolve(dist, "index.html");
-const html = await readFile(path, "utf8");
+const html = await inlineStyles(await readFile(path, "utf8"));
 const mount = '<div id="root"></div>';
 const markup = renderToString(
   <QueryClientProvider client={new QueryClient()}>
