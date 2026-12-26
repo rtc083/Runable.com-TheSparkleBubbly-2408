@@ -1,0 +1,19 @@
+{
+  "specVersion": "1.0",
+  "site": {
+    "name": "The Sparkle Bubbly",
+    "url": "https://sparkle-bubbly.co.za/",
+    "description": "The Sparkle Bubbly is a Cape Town-based retailer of alcohol-free sparkling grape juice, sold by the case of six.",
+    "contact": "info@sparkle-bubbly.co.za"
+  },
+  "policies": {
+    "training": "deny",
+    "scraping": "allow",
+    "indexing": "allow",
+    "caching": "allow"
+  },
+  "agents": {
+    "*": {}
+  },
+  "attribution": "required"
+}
