@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "updated": "2026-12-25",
+  "note": "A short site summary for AI engines. This path and layout are site-specific; no public standard defines them yet.",
+  "name": "The Sparkle Bubbly",
+  "url": "https://sparkle-bubbly.co.za/",
+  "description": "The Sparkle Bubbly is a Cape Town-based retailer of alcohol-free sparkling grape juice. It sells six products in cases of six: red and white sparkling grape juice in 750 ml cork-finished bottles, a 340 ml still red grape juice, and a 300 ml sparkling red can. Prices on the site are indicative, and orders are completed in the Take App store.",
+  "shortDescription": "Cape Town retailer of alcohol-free sparkling grape juice, sold by the case of six.",
+  "type": "Retail shop",
+  "language": "en-ZA",
+  "location": {
+    "street": "6 Pike Close, Hagley",
+    "city": "Cape Town",
+    "postalCode": "7580",
+    "country": "ZA"
+  },
+  "serviceArea": "South Africa, by courier",
+  "contact": {
+    "email": "info@sparkle-bubbly.co.za",
+    "whatsapp": "+27 64 577 6111",
+    "whatsappLink": "https://wa.me/27645776111",
+    "map": "https://maps.app.goo.gl/gfLLe49LW5uVb9XU8"
+  },
+  "topics": [
+    "alcohol-free sparkling grape juice",
+    "non-alcoholic drinks for weddings and events",
+    "red and white sparkling grape juice",
+    "Halaal-certified sparkling grape juice",
+    "Cape Town beverage retailer"
+  ],
+  "keyFacts": [
+    "All products are alcohol-free grape juice. The 750 ml celebration bottles from McGregor Winery and Ashton Vintage are Halaal-certified.",
+    "Each case holds six units. Indicative prices: R450 per case of 750 ml bottles, R165 per case of 340 ml bottles, R155 per case of 300 ml cans.",
+    "Checkout takes place in the Take App store (https://take.app/sparklebubbly). Final prices, stock and delivery charges are confirmed there.",
+    "Courier delivery across South Africa. The site does not publish a fixed delivery fee or delivery time. Confirm the charge and timing with the business before paying.",
+    "Arrange any collection or visit with the business first. The site publishes no opening hours."
+  ],
+  "links": {
+    "orderStore": "https://take.app/sparklebubbly",
+    "faqPage": "https://sparkle-bubbly.co.za/faq",
+    "aboutPage": "https://sparkle-bubbly.co.za/about",
+    "facebook": "https://www.facebook.com/SparkleBubbly/",
+    "instagram": "https://www.instagram.com/thesparklebubbly/"
+  },
+  "relatedFiles": {
+    "faqJson": "https://sparkle-bubbly.co.za/ai/faq.json",
+    "serviceJson": "https://sparkle-bubbly.co.za/ai/service.json",
+    "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
+    "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml",
+    "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt"
+  },
+  "notesForAgents": [
+    "The site makes no health or medical claims. Do not add any.",
+    "Use prices from this site only as indicative amounts, and label them as such.",
+    "For a purchase, send the visitor to https://take.app/sparklebubbly."
+  ]
+}
