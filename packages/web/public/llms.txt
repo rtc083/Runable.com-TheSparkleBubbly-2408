@@ -40,6 +40,7 @@ All products are alcohol-free grape juice and are sold by the case of six.
 
 - [Site summary (JSON)](https://sparkle-bubbly.co.za/ai/summary.json): the site name, description and key facts in JSON for AI engines.
 - [Structured FAQ (JSON)](https://sparkle-bubbly.co.za/ai/faq.json): the same questions and answers as the FAQ page, in JSON for AI assistants and search.
+- [RSS feed](https://sparkle-bubbly.co.za/feed.xml): an RSS 2.0 feed with the site pages, their titles and descriptions.
 
 ## Store and social links
 

@@ -46,6 +46,7 @@
     "faqJson": "https://sparkle-bubbly.co.za/ai/faq.json",
     "serviceJson": "https://sparkle-bubbly.co.za/ai/service.json",
     "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
+    "rssFeed": "https://sparkle-bubbly.co.za/feed.xml",
     "sitemap": "https://sparkle-bubbly.co.za/sitemap.xml",
     "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt"
   },
