@@ -8,6 +8,7 @@ import Weddings, { weddingMeta } from "../src/web/pages/weddings";
 import Faq, { faqMeta } from "../src/web/pages/faq";
 import Recipes, { recipesMeta } from "../src/web/pages/recipes";
 import About, { aboutMeta } from "../src/web/pages/about";
+import NotFound, { notFoundMeta } from "../src/web/pages/not-found";
 import { faqs } from "../src/web/lib/catalogue";
 
 const dist = resolve(import.meta.dir, "../dist");
@@ -263,3 +264,30 @@ const aboutHtml = withPageSchema(
 await mkdir(resolve(dist, "about"), { recursive: true });
 await writeFile(resolve(dist, "about", "index.html"), aboutHtml);
 console.log("Pre-rendered /about");
+
+// Cloudflare serves 404.html with a 404 status for unknown paths.
+// It keeps the app shell but drops the canonical, og:url and home JSON-LD.
+const notFoundMarkup = renderToString(<NotFound />);
+const notFoundHtml = html
+  .replace(mount, `<div id="root">${notFoundMarkup}</div>`)
+  .replace(
+    /<title>[^<]*<\/title>/,
+    `<title>${notFoundMeta.title}</title>\n<meta name="robots" content="noindex" />`,
+  )
+  .replace(
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${notFoundMeta.description}" />`,
+  )
+  .replace(
+    /<meta property="og:title" content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${notFoundMeta.title}" />`,
+  )
+  .replace(
+    /<meta property="og:description" content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${notFoundMeta.description}" />`,
+  )
+  .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "")
+  .replace(/\s*<meta property="og:url" content="[^"]*"\s*\/?>/, "")
+  .replace(ldScript, "");
+await writeFile(resolve(dist, "404.html"), notFoundHtml);
+console.log("Pre-rendered 404.html");

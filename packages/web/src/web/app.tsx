@@ -5,6 +5,7 @@ import Weddings from "./pages/weddings";
 import Faq from "./pages/faq";
 import Recipes from "./pages/recipes";
 import About from "./pages/about";
+import NotFound from "./pages/not-found";
 import { Provider } from "./components/provider";
 import { AgentFeedback } from "@runablehq/website-runtime";
 import "./footer-map.css";
@@ -41,6 +42,9 @@ function App() {
         </Route>
         <Route path="/privacy-policy">
           <Legal kind="privacy" />
+        </Route>
+        <Route>
+          <NotFound />
         </Route>
       </Switch>
       {/* Do not remove — off by default, activated by parent iframe via postMessage */}
