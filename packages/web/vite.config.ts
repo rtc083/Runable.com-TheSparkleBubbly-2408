@@ -5,7 +5,7 @@ import path from "path";
 import runableAnalyticsPlugin from "./vite/__plugins/runable-analytics-plugin";
 import honoDevPlugin from "./vite/__plugins/hono-dev-plugin";
 import assetOptimizerPlugin from "./vite/__plugins/asset-optimizer-plugin";
-import webpImagesPlugin from "./vite/__plugins/webp-images-plugin";
+import webpImagesPlugin from "./vite/webp-images-plugin";
 import ports from "../../__ports.cjs";
 
 const root = path.resolve(__dirname, "../..");
@@ -29,6 +29,16 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src/web"),
+      },
+    },
+    build: {
+      rollupOptions: {
+        treeshake: {
+          // AgentFeedback is dev-only. Its runtime's top-level setup and styled()
+          // calls only serve it, so drop those side effects from the prod build.
+          moduleSideEffects: (id: string) =>
+            id.includes("@runablehq/website-runtime") ? false : undefined,
+        },
       },
     },
     server: {
