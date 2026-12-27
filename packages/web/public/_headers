@@ -9,3 +9,15 @@
 
 /.well-known/ard.json
   Content-Type: application/ai-catalog+json; charset=utf-8
+
+/products.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/.well-known/products.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/.well-known/ai-product-feed.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
