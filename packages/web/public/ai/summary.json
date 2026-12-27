@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "A short site summary for AI engines. This path and layout are site-specific; no public standard defines them yet.",
   "name": "The Sparkle Bubbly",
   "url": "https://sparkle-bubbly.co.za/",
@@ -43,6 +43,7 @@
     "instagram": "https://www.instagram.com/thesparklebubbly/"
   },
   "relatedFiles": {
+    "productsJson": "https://sparkle-bubbly.co.za/products.json",
     "faqJson": "https://sparkle-bubbly.co.za/ai/faq.json",
     "serviceJson": "https://sparkle-bubbly.co.za/ai/service.json",
     "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
