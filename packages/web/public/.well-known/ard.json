@@ -120,6 +120,22 @@
       ]
     },
     {
+      "identifier": "urn:air:sparkle-bubbly.co.za:products",
+      "displayName": "The Sparkle Bubbly product feed",
+      "type": "application/json",
+      "url": "https://sparkle-bubbly.co.za/products.json",
+      "description": "JSON array of the six alcohol-free grape juice products: SKUs, sizes, case size, indicative case prices, stock status, variants and Take App order links.",
+      "tags": ["product-feed", "products", "ai-files", "alcohol-free-sparkling-grape-juice"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "List the products and prices of The Sparkle Bubbly.",
+        "Give the SKUs and case prices of The Sparkle Bubbly products as JSON."
+      ]
+    },
+    {
       "identifier": "urn:air:sparkle-bubbly.co.za:site",
       "displayName": "The Sparkle Bubbly website",
       "type": "application/xhtml+xml",
