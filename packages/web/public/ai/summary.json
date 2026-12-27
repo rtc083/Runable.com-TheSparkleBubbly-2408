@@ -44,6 +44,8 @@
   },
   "relatedFiles": {
     "productsJson": "https://sparkle-bubbly.co.za/products.json",
+    "productsJsonWellKnown": "https://sparkle-bubbly.co.za/.well-known/products.json",
+    "aiProductFeedJson": "https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json",
     "faqJson": "https://sparkle-bubbly.co.za/ai/faq.json",
     "serviceJson": "https://sparkle-bubbly.co.za/ai/service.json",
     "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
@@ -52,7 +54,8 @@
     "robotsTxt": "https://sparkle-bubbly.co.za/robots.txt",
     "aiTxt": "https://sparkle-bubbly.co.za/.well-known/ai.txt",
     "aiJson": "https://sparkle-bubbly.co.za/.well-known/ai.json",
-    "aiCatalog": "https://sparkle-bubbly.co.za/.well-known/ai-catalog.json"
+    "aiCatalog": "https://sparkle-bubbly.co.za/.well-known/ai-catalog.json",
+    "ardCatalog": "https://sparkle-bubbly.co.za/.well-known/ard.json"
   },
   "notesForAgents": [
     "The site makes no health or medical claims. Do not add any.",
