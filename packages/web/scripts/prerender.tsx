@@ -10,7 +10,7 @@ import Recipes, { recipesMeta } from "../src/web/pages/recipes";
 import About, { aboutMeta } from "../src/web/pages/about";
 import NotFound, { notFoundMeta } from "../src/web/pages/not-found";
 import { faqs } from "../src/web/lib/catalogue";
-import { productFeed } from "./product-feed";
+import { llmsTxt, productFeed, productItemList, serviceJson } from "./catalogue-files";
 
 const dist = resolve(import.meta.dir, "../dist");
 const assets = await readdir(resolve(dist, "assets"));
@@ -35,7 +35,7 @@ async function inlineStyles(source: string): Promise<string> {
   return out;
 }
 const path = resolve(dist, "index.html");
-const html = await inlineStyles(await readFile(path, "utf8"));
+const rawHtml = await inlineStyles(await readFile(path, "utf8"));
 const mount = '<div id="root"></div>';
 const markup = renderToString(
   <QueryClientProvider client={new QueryClient()}>
@@ -55,6 +55,23 @@ const faqScript = `<script type="application/ld+json">${JSON.stringify(faqSchema
 
 const origin = "https://sparkle-bubbly.co.za";
 const ldScript = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
+
+// Build the home JSON-LD product list from the shared catalogue.
+function withHomeProducts(source: string): string {
+  const match = source.match(ldScript);
+  if (!match) throw new Error("No JSON-LD block found for home page");
+  const data = JSON.parse(match[1]);
+  const graph = (data["@graph"] as Array<Record<string, unknown>>).filter(
+    (node) => node["@type"] !== "ItemList",
+  );
+  graph.push(productItemList);
+  const script = `<script type="application/ld+json">${JSON.stringify({
+    ...data,
+    "@graph": graph,
+  }).replace(/</g, "\\u003c")}</script>`;
+  return source.replace(ldScript, script);
+}
+const html = withHomeProducts(rawHtml);
 
 // Sub-pages keep the site-wide business and website data, drop the home
 // product list, and get a WebPage node that matches the sub-page.
@@ -325,3 +342,9 @@ for (const route of ["/products.json", "/.well-known/products.json", "/.well-kno
   await writeFile(resolve(dist, route.slice(1)), feedJson);
   console.log(`Wrote ${route}`);
 }
+// These AI files list products, so they are built from the same catalogue.
+await mkdir(resolve(dist, "ai"), { recursive: true });
+await writeFile(resolve(dist, "ai/service.json"), `${JSON.stringify(serviceJson, null, 2)}\n`);
+console.log("Wrote /ai/service.json");
+await writeFile(resolve(dist, "llms.txt"), llmsTxt);
+console.log("Wrote /llms.txt");
