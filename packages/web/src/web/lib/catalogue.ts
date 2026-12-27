@@ -1,12 +1,22 @@
 export const storeUrl = "https://take.app/sparklebubbly";
+export const unitsPerCase = 6;
+export const takeUrl = (sku: string) => `${storeUrl}/p/${sku}`;
 export const whatsapp = (
   text = "Hello The Sparkle Bubbly! I would love to know more about your alcohol-free grape juice range.",
 ) => `https://wa.me/27645776111?text=${encodeURIComponent(text)}`;
+// One source for every product fact. Pages, JSON-LD and AI files all read
+// these fields, so SKUs, names, categories and Halaal flags cannot drift.
 export const products = [
   {
     id: "mcgregor-red",
+    sku: "cmsgmk89x000009hm64tiiigz",
     brand: "McGregor Winery",
     name: "Sparkling Red Grape",
+    productName: "McGregor Winery Sparkling Red Grape Juice 750 ml",
+    variant: "750 ml cork-finished bottle",
+    category: "Sparkling red grape juice",
+    sparkling: true,
+    halaalCertified: true,
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
@@ -16,11 +26,18 @@ export const products = [
     tone: "rose",
     description:
       "Vibrant red grape character and celebratory bubbles. A thoughtful pour for dinner tables and milestone moments.",
+    schemaDescription: "Alcohol-free sparkling red grape juice in cork-finished glass bottles.",
   },
   {
     id: "mcgregor-white",
+    sku: "cmsgmgii800000akj698mlc2h",
     brand: "McGregor Winery",
     name: "Sparkling White Grape",
+    productName: "McGregor Winery Sparkling White Grape Juice 750 ml",
+    variant: "750 ml cork-finished bottle",
+    category: "Sparkling white grape juice",
+    sparkling: true,
+    halaalCertified: true,
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
@@ -30,11 +47,18 @@ export const products = [
     tone: "champagne",
     description:
       "Fresh white grape sparkle with an elegant profile. Welcome your guests with a beautifully chilled glass.",
+    schemaDescription: "Alcohol-free sparkling white grape juice in cork-finished glass bottles.",
   },
   {
     id: "ashton-red",
+    sku: "cmhtl07ke0037l204cq9ee165",
     brand: "Ashton Vintage",
     name: "Sparkling Red Grape",
+    productName: "Ashton Vintage Sparkling Red Grape Juice 750 ml",
+    variant: "750 ml cork-finished bottle",
+    category: "Sparkling red grape juice",
+    sparkling: true,
+    halaalCertified: true,
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
@@ -44,11 +68,18 @@ export const products = [
     tone: "pink",
     description:
       "A champagne-style presentation for red grape refreshment. Made for gifting, receptions and inclusive toasts.",
+    schemaDescription: "Alcohol-free sparkling red grape juice in cork-finished glass bottles.",
   },
   {
     id: "ashton-white",
+    sku: "cmhtl07ke0038l204k3h9m7dw",
     brand: "Ashton Vintage",
     name: "Sparkling White Grape",
+    productName: "Ashton Vintage Sparkling White Grape Juice 750 ml",
+    variant: "750 ml cork-finished bottle",
+    category: "Sparkling white grape juice",
+    sparkling: true,
+    halaalCertified: true,
     size: "750 ml · Cork finish",
     price: 450,
     type: "celebration",
@@ -58,11 +89,18 @@ export const products = [
     tone: "cream",
     description:
       "A luminous white grape pour with delicate bubbles, beautifully presented for daytime celebrations.",
+    schemaDescription: "Alcohol-free sparkling white grape juice in cork-finished glass bottles.",
   },
   {
     id: "red-bottle",
+    sku: "cmhtl07kf003al2043mhrmpv3",
     brand: "Ashton",
     name: "Red Grape Juice",
+    productName: "Ashton Red Grape Juice 340 ml",
+    variant: "340 ml screw-cap bottle",
+    category: "Still red grape juice",
+    sparkling: false,
+    halaalCertified: false,
     size: "340 ml · Screw-cap bottle",
     price: 165,
     type: "portable",
@@ -72,11 +110,18 @@ export const products = [
     tone: "pink",
     description:
       "Still red grape juice in an easy-to-carry glass bottle. For the picnic basket, welcome bag and everyday pause.",
+    schemaDescription: "Still red grape juice in a screw-cap glass bottle.",
   },
   {
     id: "red-can",
+    sku: "cmlodcefx000o04jlnfrc0lrf",
     brand: "Ashton",
     name: "Sparkling Red Grape Can",
+    productName: "Ashton Sparkling Red Grape Juice 300 ml Can",
+    variant: "300 ml aluminium can",
+    category: "Sparkling red grape juice",
+    sparkling: true,
+    halaalCertified: false,
     size: "300 ml · Aluminium can",
     price: 155,
     type: "portable",
@@ -86,6 +131,7 @@ export const products = [
     tone: "rose",
     description:
       "Red grape sparkle in a convenient single-serve can. Ready for relaxed entertaining and chilled refreshment.",
+    schemaDescription: "Alcohol-free sparkling red grape juice in an aluminium can.",
   },
 ] as const;
 export const money = (amount: number) =>
