@@ -124,7 +124,7 @@
       "displayName": "The Sparkle Bubbly product feed",
       "type": "application/json",
       "url": "https://sparkle-bubbly.co.za/products.json",
-      "description": "JSON array of the six alcohol-free grape juice products: SKUs, sizes, case size, indicative case prices, stock status, variants and Take App order links.",
+      "description": "JSON array of the six alcohol-free grape juice products: SKUs, sizes, case size, indicative case prices, stock status, variants and Take App order links. The same feed is also served at https://sparkle-bubbly.co.za/.well-known/products.json and https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json.",
       "tags": ["product-feed", "products", "ai-files", "alcohol-free-sparkling-grape-juice"],
       "publisher": {
         "identifier": "https://sparkle-bubbly.co.za/",

@@ -215,6 +215,8 @@ export const serviceJson = {
   ],
   relatedFiles: {
     productsJson: `${origin}/products.json`,
+    productsJsonWellKnown: `${origin}/.well-known/products.json`,
+    aiProductFeedJson: `${origin}/.well-known/ai-product-feed.json`,
     summaryJson: `${origin}/ai/summary.json`,
     faqJson: `${origin}/ai/faq.json`,
     llmsTxt: `${origin}/llms.txt`,
@@ -224,6 +226,7 @@ export const serviceJson = {
     aiTxt: `${origin}/.well-known/ai.txt`,
     aiJson: `${origin}/.well-known/ai.json`,
     aiCatalog: `${origin}/.well-known/ai-catalog.json`,
+    ardCatalog: `${origin}/.well-known/ard.json`,
   },
 };
 
@@ -283,12 +286,13 @@ ${productLines.join("\n")}
 ## Files for AI and crawlers
 
 - [Site summary (JSON)](https://sparkle-bubbly.co.za/ai/summary.json): the site name, description and key facts in JSON for AI engines.
-- [Product catalog (JSON)](https://sparkle-bubbly.co.za/products.json): the six products with SKUs, sizes, case size, indicative case prices, stock status, variants and Take App links.
+- [Product catalog (JSON)](https://sparkle-bubbly.co.za/products.json): the six products with SKUs, sizes, case size, indicative case prices, stock status, variants and Take App links. The same feed is also at https://sparkle-bubbly.co.za/.well-known/products.json and https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json.
+- [Service description (JSON)](https://sparkle-bubbly.co.za/ai/service.json): what the site offers, what AI assistants can do, the product list and links to the other files.
 - [Structured FAQ (JSON)](https://sparkle-bubbly.co.za/ai/faq.json): the same questions and answers as the FAQ page, in JSON for AI assistants and search.
 - [RSS feed](https://sparkle-bubbly.co.za/feed.xml): an RSS 2.0 feed with the site pages, their titles and descriptions.
 - [AI usage policy (ai.txt)](https://sparkle-bubbly.co.za/.well-known/ai.txt): AI crawler and training preferences for the site, in plain text.
 - [AI usage policy (JSON)](https://sparkle-bubbly.co.za/.well-known/ai.json): the same AI crawler and training preferences in JSON.
-- [AI resource catalog (ARD)](https://sparkle-bubbly.co.za/.well-known/ai-catalog.json): an ARD 1.0 catalog that lists the site's AI files as agent-discoverable entries.
+- [AI resource catalog (ARD)](https://sparkle-bubbly.co.za/.well-known/ai-catalog.json): an ARD 1.0 catalog that lists the site's AI files as agent-discoverable entries. A second copy is at https://sparkle-bubbly.co.za/.well-known/ard.json.
 
 ## Store and social links
 
