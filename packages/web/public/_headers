@@ -1,3 +1,6 @@
+/
+  Link: </products.json>; rel="alternate"; type="application/json"; title="Product feed", </llms.txt>; rel="describedby"; type="text/plain"; title="LLM instructions", </.well-known/ai-catalog.json>; rel="service-desc"; type="application/ai-catalog+json"; title="AI catalog"
+
 /.well-known/ai.txt
   Content-Type: text/plain; charset=utf-8
 
