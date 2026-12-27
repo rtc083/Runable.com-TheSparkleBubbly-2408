@@ -58,7 +58,7 @@
     {
       "identifier": "urn:air:sparkle-bubbly.co.za:llms",
       "displayName": "The Sparkle Bubbly llms.txt",
-      "type": "text/plain",
+      "type": "application/llms-txt",
       "url": "https://sparkle-bubbly.co.za/llms.txt",
       "description": "Site guide for large language models: key facts, pages, products and links, in plain text.",
       "tags": ["llms-txt", "ai-files"],
@@ -74,7 +74,7 @@
     {
       "identifier": "urn:air:sparkle-bubbly.co.za:ai-policy",
       "displayName": "The Sparkle Bubbly AI usage policy (ai.txt)",
-      "type": "text/plain",
+      "type": "application/ai-txt",
       "url": "https://sparkle-bubbly.co.za/.well-known/ai.txt",
       "description": "AI crawler and training preferences: indexing, scraping and caching allowed, model training denied, attribution required.",
       "tags": ["ai-policy", "ai-txt"],
@@ -122,7 +122,7 @@
     {
       "identifier": "urn:air:sparkle-bubbly.co.za:site",
       "displayName": "The Sparkle Bubbly website",
-      "type": "text/html",
+      "type": "application/xhtml+xml",
       "url": "https://sparkle-bubbly.co.za/",
       "description": "Home page of The Sparkle Bubbly, a Cape Town retailer of alcohol-free sparkling grape juice sold by the case of six.",
       "tags": ["website", "alcohol-free-sparkling-grape-juice", "cape-town"],
