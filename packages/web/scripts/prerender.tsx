@@ -10,6 +10,7 @@ import Recipes, { recipesMeta } from "../src/web/pages/recipes";
 import About, { aboutMeta } from "../src/web/pages/about";
 import NotFound, { notFoundMeta } from "../src/web/pages/not-found";
 import { faqs } from "../src/web/lib/catalogue";
+import { productFeed } from "./product-feed";
 
 const dist = resolve(import.meta.dir, "../dist");
 const assets = await readdir(resolve(dist, "assets"));
@@ -316,3 +317,11 @@ const notFoundHtml = html
   .replace("</head>", `${preload("not-found")}</head>`);
 await writeFile(resolve(dist, "404.html"), notFoundHtml);
 console.log("Pre-rendered 404.html");
+
+// The product feed is the same JSON array at three well-known paths.
+// _headers sets its Content-Type and cache lifetime.
+const feedJson = JSON.stringify(productFeed);
+for (const route of ["/products.json", "/.well-known/products.json", "/.well-known/ai-product-feed.json"]) {
+  await writeFile(resolve(dist, route.slice(1)), feedJson);
+  console.log(`Wrote ${route}`);
+}
