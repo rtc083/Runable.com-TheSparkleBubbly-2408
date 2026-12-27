@@ -6,7 +6,8 @@
     ".": "./src/api/index.ts"
   },
   "scripts": {
-    "build": "tsc -b && vite build && bun scripts/prerender.tsx",
+    "build": "tsc -b && vite build && bun scripts/prerender.tsx && bun scripts/check-catalogue-drift.ts",
+    "check:catalogue": "bun scripts/check-catalogue-drift.ts",
     "dev": "vite",
     "start": "bun src/__server.ts",
     "typecheck": "tsc -b",
