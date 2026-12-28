@@ -55,7 +55,8 @@
     "aiTxt": "https://sparkle-bubbly.co.za/.well-known/ai.txt",
     "aiJson": "https://sparkle-bubbly.co.za/.well-known/ai.json",
     "aiCatalog": "https://sparkle-bubbly.co.za/.well-known/ai-catalog.json",
-    "ardCatalog": "https://sparkle-bubbly.co.za/.well-known/ard.json"
+    "ardCatalog": "https://sparkle-bubbly.co.za/.well-known/ard.json",
+    "agentCard": "https://sparkle-bubbly.co.za/.well-known/agent-card.json"
   },
   "notesForAgents": [
     "The site makes no health or medical claims. Do not add any.",
