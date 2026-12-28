@@ -6,7 +6,7 @@ const priceNote =
 const stockNote = "Indicative only. Confirm current stock and price in the Take App store.";
 const day = "2026-12-27";
 
-export const productFeed = products.map((product) => {
+const productFeedItems = products.map((product) => {
   const url = takeUrl(product.sku);
   return {
     sku: product.sku,
@@ -43,6 +43,9 @@ export const productFeed = products.map((product) => {
     ],
   };
 });
+
+// Shopify-compatible shape: tools such as the PointNXT scanner read the top-level products array.
+export const productFeed = { products: productFeedItems };
 
 export const productItemList = {
   "@type": "ItemList",
@@ -250,53 +253,4 @@ const productLines = products.map((product) => {
   return `- [${product.productName}](${takeUrl(product.sku)}): ${product.variant}, ${product.category.toLowerCase()}${halaal}. Indicative price ${conciseMoney(product.price)} per case of ${unitsPerCase}.`;
 });
 
-export const llmsTxt = `# The Sparkle Bubbly
-
-> The Sparkle Bubbly is a Cape Town-based retailer of alcohol-free sparkling grape juice. It sells red and white sparkling grape juice in 750 ml cork-finished bottles, a 340 ml still red grape juice, and a 300 ml sparkling red can, in cases of six.
-
-## Key facts
-
-- Business name: The Sparkle Bubbly
-- Address: 6 Pike Close, Hagley, Cape Town, 7580, South Africa. Arrange any collection or visit first.
-- Contact: info@sparkle-bubbly.co.za, WhatsApp +27 64 577 6111
-- ${halaalLine}
-- Case size: six units per case. Prices are indicative: ${priceGroups}.
-- Ordering: checkout takes place in the Take App store (https://take.app/sparklebubbly). Final prices, stock and delivery charges are confirmed there.
-- Delivery: courier delivery across South Africa. The site does not publish a fixed delivery fee or delivery time. Confirm the charge and timing with the business before paying.
-- Website: https://sparkle-bubbly.co.za/
-
-## Pages
-
-- [Home](https://sparkle-bubbly.co.za/): the collection, flute and case estimator, occasions, FAQs and contact.
-- [About](https://sparkle-bubbly.co.za/about): what the business sells, how ordering works, address and delivery.
-- [Weddings & events](https://sparkle-bubbly.co.za/weddings-events): planning a pour for a wedding or event in Cape Town.
-- [Recipes & pairings](https://sparkle-bubbly.co.za/recipes-and-pairings): easy serves and food pairings for sparkling grape juice.
-- [FAQs](https://sparkle-bubbly.co.za/faq): common questions about the products, case sizes, delivery and serving.
-- [Shipping](https://sparkle-bubbly.co.za/shipping-policy): courier delivery across South Africa and delivery charge details.
-- [Returns & refunds](https://sparkle-bubbly.co.za/returns-and-refunds): what to do about a damaged or incorrect order.
-- [Privacy notice](https://sparkle-bubbly.co.za/privacy-policy): what the site collects, why, and how to ask for changes.
-- [Terms of service](https://sparkle-bubbly.co.za/terms-of-service): how the website and the Take App ordering handoff work.
-
-## Products
-
-All products are alcohol-free grape juice and are sold by the case of six.
-
-${productLines.join("\n")}
-
-## Files for AI and crawlers
-
-- [Site summary (JSON)](https://sparkle-bubbly.co.za/ai/summary.json): the site name, description and key facts in JSON for AI engines.
-- [Product catalog (JSON)](https://sparkle-bubbly.co.za/products.json): the six products with SKUs, sizes, case size, indicative case prices, stock status, variants and Take App links. The same feed is also at https://sparkle-bubbly.co.za/.well-known/products.json and https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json.
-- [Service description (JSON)](https://sparkle-bubbly.co.za/ai/service.json): what the site offers, what AI assistants can do, the product list and links to the other files.
-- [Structured FAQ (JSON)](https://sparkle-bubbly.co.za/ai/faq.json): the same questions and answers as the FAQ page, in JSON for AI assistants and search.
-- [RSS feed](https://sparkle-bubbly.co.za/feed.xml): an RSS 2.0 feed with the site pages, their titles and descriptions.
-- [AI usage policy (ai.txt)](https://sparkle-bubbly.co.za/.well-known/ai.txt): AI crawler and training preferences for the site, in plain text.
-- [AI usage policy (JSON)](https://sparkle-bubbly.co.za/.well-known/ai.json): the same AI crawler and training preferences in JSON.
-- [AI resource catalog (ARD)](https://sparkle-bubbly.co.za/.well-known/ai-catalog.json): an ARD 1.0 catalog that lists the site's AI files as agent-discoverable entries. A second copy is at https://sparkle-bubbly.co.za/.well-known/ard.json.
-
-## Store and social links
-
-- [Take App store](https://take.app/sparklebubbly)
-- [Facebook](https://www.facebook.com/SparkleBubbly/)
-- [Instagram](https://www.instagram.com/thesparklebubbly/)
-`;
+export const llmsTxt = `# The Sparkle Bubbly\n\n> The Sparkle Bubbly is a Cape Town-based retailer of alcohol-free sparkling grape juice. It sells red and white sparkling grape juice in 750 ml cork-finished bottles, a 340 ml still red grape juice, and a 300 ml sparkling red can, in cases of six.\n\n## Key facts\n\n- Business name: The Sparkle Bubbly\n- Address: 6 Pike Close, Hagley, Cape Town, 7580, South Africa. Arrange any collection or visit first.\n- Contact: info@sparkle-bubbly.co.za, WhatsApp +27 64 577 6111\n- ${halaalLine}\n- Case size: six units per case. Prices are indicative: ${priceGroups}.\n- Ordering: checkout takes place in the Take App store (https://take.app/sparklebubbly). Final prices, stock and delivery charges are confirmed there.\n- Delivery: courier delivery across South Africa. The site does not publish a fixed delivery fee or delivery time. Confirm the charge and timing with the business before paying.\n- Website: https://sparkle-bubbly.co.za/\n\n## Pages\n\n- [Home](https://sparkle-bubbly.co.za/): the collection, flute and case estimator, occasions, FAQs and contact.\n- [About](https://sparkle-bubbly.co.za/about): what the business sells, how ordering works, address and delivery.\n- [Weddings & events](https://sparkle-bubbly.co.za/weddings-events): planning a pour for a wedding or event in Cape Town.\n- [Recipes & pairings](https://sparkle-bubbly.co.za/recipes-and-pairings): easy serves and food pairings for sparkling grape juice.\n- [FAQs](https://sparkle-bubbly.co.za/faq): common questions about the products, case sizes, delivery and serving.\n- [Shipping](https://sparkle-bubbly.co.za/shipping-policy): courier delivery across South Africa and delivery charge details.\n- [Returns & refunds](https://sparkle-bubbly.co.za/returns-and-refunds): what to do about a damaged or incorrect order.\n- [Privacy notice](https://sparkle-bubbly.co.za/privacy-policy): what the site collects, why, and how to ask for changes.\n- [Terms of service](https://sparkle-bubbly.co.za/terms-of-service): how the website and the Take App ordering handoff work.\n\n## Products\n\nAll products are alcohol-free grape juice and are sold by the case of six.\n\n${productLines.join("\n")}\n\n## Files for AI and crawlers\n\n- [Site summary (JSON)](https://sparkle-bubbly.co.za/ai/summary.json): the site name, description and key facts in JSON for AI engines.\n- [Product catalog (JSON)](https://sparkle-bubbly.co.za/products.json): a JSON object with a products array: the six products with SKUs, sizes, case size, indicative case prices, stock status, variants and Take App links. The same feed is also at https://sparkle-bubbly.co.za/.well-known/products.json and https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json.\n- [Service description (JSON)](https://sparkle-bubbly.co.za/ai/service.json): what the site offers, what AI assistants can do, the product list and links to the other files.\n- [Structured FAQ (JSON)](https://sparkle-bubbly.co.za/ai/faq.json): the same questions and answers as the FAQ page, in JSON for AI assistants and search.\n- [RSS feed](https://sparkle-bubbly.co.za/feed.xml): an RSS 2.0 feed with the site pages, their titles and descriptions.\n- [AI usage policy (ai.txt)](https://sparkle-bubbly.co.za/.well-known/ai.txt): AI crawler and training preferences for the site, in plain text.\n- [AI usage policy (JSON)](https://sparkle-bubbly.co.za/.well-known/ai.json): the same AI crawler and training preferences in JSON.\n- [AI resource catalog (ARD)](https://sparkle-bubbly.co.za/.well-known/ai-catalog.json): an ARD 1.0 catalog that lists the site's AI files as agent-discoverable entries. A second copy is at https://sparkle-bubbly.co.za/.well-known/ard.json.\n\n## Store and social links\n\n- [Take App store](https://take.app/sparklebubbly)\n- [Facebook](https://www.facebook.com/SparkleBubbly/)\n- [Instagram](https://www.instagram.com/thesparklebubbly/)\n`;
