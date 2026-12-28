@@ -12,7 +12,7 @@ import { products, money, whatsapp } from "../lib/catalogue";
 import { useContact, useSubscribe } from "../queries/leads";
 
 export function WhatsAppLink({
-  text = "Let’s chat",
+  text = "Let's chat",
   message,
   className = "text-link",
 }: {
@@ -106,11 +106,11 @@ export function Newsletter({ onPrivacy }: { onPrivacy: () => void }) {
           {subscription.isSuccess && (
             <p className="form-success">
               <Check size={16} />
-              You’re on the list. Here’s to more sparkling moments.
+              You're on the list. Here's to more sparkling moments.
             </p>
           )}
           {subscription.isError && (
-            <p className="form-error">We couldn’t save your signup. Please try again.</p>
+            <p className="form-error">We couldn't save your signup. Please try again.</p>
           )}
         </output>
       </form>
@@ -137,7 +137,7 @@ export function Contact({ onPrivacy }: { onPrivacy: () => void }) {
   return (
     <section className="contact-section section" id="contact">
       <div className="contact-copy">
-        <p className="eyebrow">LET’S MAKE IT A MOMENT</p>
+        <p className="eyebrow">LET'S MAKE IT A MOMENT</p>
         <h2>
           A small gathering.
           <br />A grand occasion.
@@ -236,10 +236,7 @@ export function Contact({ onPrivacy }: { onPrivacy: () => void }) {
           <input type="checkbox" aria-label="Consent to enquiry processing" required />I agree to my
           details being used to respond to this enquiry.
         </label>
-        <button type="button" onClick={onPrivacy} className="privacy-link">
-          Privacy notice
-        </button>
-        <button className="button button-dark" disabled={contact.isPending}>
+        <button type="submit" className="button button-dark" disabled={contact.isPending}>
           {contact.isPending ? "Saving enquiry…" : "Send enquiry"}
           <ArrowUpRight size={18} />
         </button>
@@ -252,11 +249,10 @@ export function Contact({ onPrivacy }: { onPrivacy: () => void }) {
           )}
           {contact.isError && (
             <p className="form-error">
-              We couldn’t save your enquiry. Please try again or contact us directly.
+              We couldn't save your enquiry. Please try again or contact us directly.
             </p>
           )}
         </output>
-        <small>This form records your enquiry; it does not send an email.</small>
       </form>
     </section>
   );
