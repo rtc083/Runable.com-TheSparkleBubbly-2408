@@ -150,6 +150,22 @@
         "Where can I buy alcohol-free sparkling grape juice in Cape Town?",
         "Show me sparkling grape juice for a wedding in Cape Town."
       ]
+    },
+    {
+      "identifier": "urn:air:sparkle-bubbly.co.za:agent-card",
+      "displayName": "The Sparkle Bubbly A2A agent card",
+      "type": "application/json",
+      "url": "https://sparkle-bubbly.co.za/.well-known/agent-card.json",
+      "description": "Agent2Agent (A2A) discovery card for The Sparkle Bubbly. It lists two read-only skills: store details, read from /ai/summary.json and /llms.txt, and the product feed, read from /products.json. The site does not host a live A2A message endpoint.",
+      "tags": ["agent-card", "a2a", "ai-files", "alcohol-free-sparkling-grape-juice"],
+      "publisher": {
+        "identifier": "https://sparkle-bubbly.co.za/",
+        "displayName": "The Sparkle Bubbly"
+      },
+      "representativeQueries": [
+        "Give me the A2A agent card for The Sparkle Bubbly.",
+        "Which agent skills and data feeds does The Sparkle Bubbly publish?"
+      ]
     }
   ]
 }

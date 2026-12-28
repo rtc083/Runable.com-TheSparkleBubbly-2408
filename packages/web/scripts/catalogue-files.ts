@@ -230,6 +230,7 @@ export const serviceJson = {
     aiJson: `${origin}/.well-known/ai.json`,
     aiCatalog: `${origin}/.well-known/ai-catalog.json`,
     ardCatalog: `${origin}/.well-known/ard.json`,
+    agentCard: `${origin}/.well-known/agent-card.json`,
   },
 };
 
@@ -296,6 +297,7 @@ ${productLines.join("\n")}
 - [AI usage policy (ai.txt)](https://sparkle-bubbly.co.za/.well-known/ai.txt): AI crawler and training preferences for the site, in plain text.
 - [AI usage policy (JSON)](https://sparkle-bubbly.co.za/.well-known/ai.json): the same AI crawler and training preferences in JSON.
 - [AI resource catalog (ARD)](https://sparkle-bubbly.co.za/.well-known/ai-catalog.json): an ARD 1.0 catalog that lists the site's AI files as agent-discoverable entries. A second copy is at https://sparkle-bubbly.co.za/.well-known/ard.json.
+- [A2A agent card (JSON)](https://sparkle-bubbly.co.za/.well-known/agent-card.json): an Agent2Agent (A2A) discovery card with two read-only skills: store details (from /ai/summary.json and this file) and the product feed (from /products.json). The site does not host a live A2A message endpoint.
 
 ## Store and social links
 

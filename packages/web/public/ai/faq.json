@@ -67,6 +67,7 @@
     "For a purchase, send the visitor to https://take.app/sparklebubbly."
   ],
   "relatedFiles": {
+    "agentCard": "https://sparkle-bubbly.co.za/.well-known/agent-card.json",
     "serviceJson": "https://sparkle-bubbly.co.za/ai/service.json",
     "llmsTxt": "https://sparkle-bubbly.co.za/llms.txt",
     "faqPage": "https://sparkle-bubbly.co.za/faq",
