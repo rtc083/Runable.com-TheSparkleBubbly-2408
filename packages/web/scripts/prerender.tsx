@@ -335,7 +335,7 @@ const notFoundHtml = html
 await writeFile(resolve(dist, "404.html"), notFoundHtml);
 console.log("Pre-rendered 404.html");
 
-// The product feed is the same JSON array at three well-known paths.
+// The product feed is the same Shopify-compatible JSON object ({ products: [...] }) at three well-known paths.
 // _headers sets its Content-Type and cache lifetime.
 const feedJson = JSON.stringify(productFeed);
 for (const route of ["/products.json", "/.well-known/products.json", "/.well-known/ai-product-feed.json"]) {

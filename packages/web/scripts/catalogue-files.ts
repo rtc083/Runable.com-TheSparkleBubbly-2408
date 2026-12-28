@@ -6,7 +6,7 @@ const priceNote =
 const stockNote = "Indicative only. Confirm current stock and price in the Take App store.";
 const day = "2026-12-27";
 
-export const productFeed = products.map((product) => {
+const productFeedItems = products.map((product) => {
   const url = takeUrl(product.sku);
   return {
     sku: product.sku,
@@ -43,6 +43,9 @@ export const productFeed = products.map((product) => {
     ],
   };
 });
+
+// Shopify-compatible shape: tools such as the PointNXT scanner read the top-level products array.
+export const productFeed = { products: productFeedItems };
 
 export const productItemList = {
   "@type": "ItemList",
@@ -286,7 +289,7 @@ ${productLines.join("\n")}
 ## Files for AI and crawlers
 
 - [Site summary (JSON)](https://sparkle-bubbly.co.za/ai/summary.json): the site name, description and key facts in JSON for AI engines.
-- [Product catalog (JSON)](https://sparkle-bubbly.co.za/products.json): the six products with SKUs, sizes, case size, indicative case prices, stock status, variants and Take App links. The same feed is also at https://sparkle-bubbly.co.za/.well-known/products.json and https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json.
+- [Product catalog (JSON)](https://sparkle-bubbly.co.za/products.json): a JSON object with a products array: the six products with SKUs, sizes, case size, indicative case prices, stock status, variants and Take App links. The same feed is also at https://sparkle-bubbly.co.za/.well-known/products.json and https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json.
 - [Service description (JSON)](https://sparkle-bubbly.co.za/ai/service.json): what the site offers, what AI assistants can do, the product list and links to the other files.
 - [Structured FAQ (JSON)](https://sparkle-bubbly.co.za/ai/faq.json): the same questions and answers as the FAQ page, in JSON for AI assistants and search.
 - [RSS feed](https://sparkle-bubbly.co.za/feed.xml): an RSS 2.0 feed with the site pages, their titles and descriptions.

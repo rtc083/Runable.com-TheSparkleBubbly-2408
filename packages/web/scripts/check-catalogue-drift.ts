@@ -66,5 +66,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  `Catalogue check passed: ${productFeed.length} products match in the feed, service.json, llms.txt and home JSON-LD.`,
+  `Catalogue check passed: ${productFeed.products.length} products match in the feed, service.json, llms.txt and home JSON-LD.`,
 );
