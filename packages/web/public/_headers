@@ -1,5 +1,5 @@
 /
-  Link: </products.json>; rel="alternate"; type="application/json"; title="Product feed", </llms.txt>; rel="describedby"; type="text/plain"; title="LLM instructions", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"; title="AI catalog"
+  Link: </products.json>; rel="alternate"; type="application/json"; title="Product feed", </llms.txt>; rel="describedby"; type="text/plain"; title="LLM instructions", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"; title="AI catalog", </.well-known/ard.json>; rel="ard"; type="application/ai-catalog+json"; title="ARD manifest"
 
 /.well-known/ai.txt
   Content-Type: text/plain; charset=utf-8
