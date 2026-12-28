@@ -236,10 +236,7 @@ export function Contact({ onPrivacy }: { onPrivacy: () => void }) {
           <input type="checkbox" aria-label="Consent to enquiry processing" required />I agree to my
           details being used to respond to this enquiry.
         </label>
-        <button type="button" onClick={onPrivacy} className="privacy-link">
-          Privacy notice
-        </button>
-        <button className="button button-dark" disabled={contact.isPending}>
+        <button type="submit" className="button button-dark" disabled={contact.isPending}>
           {contact.isPending ? "Saving enquiry…" : "Send enquiry"}
           <ArrowUpRight size={18} />
         </button>
@@ -256,7 +253,6 @@ export function Contact({ onPrivacy }: { onPrivacy: () => void }) {
             </p>
           )}
         </output>
-        <small>This form records your enquiry; it does not send an email.</small>
       </form>
     </section>
   );
