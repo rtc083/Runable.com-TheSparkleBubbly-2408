@@ -1,6 +1,7 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "runable-com-thesparklebubbly-2408",
+  "account_id": "b126bebbfdd5c555c99d3c913dbf1864",
   "compatibility_date": "2026-12-22",
   "main": "./src/worker.ts",
   "assets": {
