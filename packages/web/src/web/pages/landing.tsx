@@ -268,8 +268,9 @@ export default function Landing() {
                 <br />
                 750 ml · Cork finish
               </p>
-              <a href="#collection" aria-label="Explore celebration collection">
+              <a href="#collection">
                 <ArrowUpRight size={29} />
+                <span className="sr-only">Explore the celebration collection</span>
               </a>
             </div>
             <span className="stage-bottom">RAISE A GLASS. INCLUDE EVERYONE.</span>
