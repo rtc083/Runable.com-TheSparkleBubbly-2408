@@ -1,0 +1,51 @@
+{
+  "name": "The Sparkle Bubbly store data",
+  "description": "Static A2A discovery card for The Sparkle Bubbly, a Cape Town retailer of alcohol-free sparkling grape juice sold by the case of six. It points to the store details and the product feed. The site is read-only and does not host a live A2A message endpoint.",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://sparkle-bubbly.co.za/.well-known/agent-card.json",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "The Sparkle Bubbly",
+    "url": "https://sparkle-bubbly.co.za/"
+  },
+  "documentationUrl": "https://sparkle-bubbly.co.za/llms.txt",
+  "iconUrl": "https://sparkle-bubbly.co.za/images/brand-logo.webp",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "skills": [
+    {
+      "id": "store-details",
+      "name": "Store details",
+      "description": "Read the store details for The Sparkle Bubbly as JSON at https://sparkle-bubbly.co.za/ai/summary.json and in plain text at https://sparkle-bubbly.co.za/llms.txt. The details include the address at 6 Pike Close, Hagley, Cape Town, 7580, South Africa, contact by email at info@sparkle-bubbly.co.za or WhatsApp +27 64 577 6111, courier delivery across South Africa, case sizes and ordering in the Take App store at https://take.app/sparklebubbly. This skill is read-only static data.",
+      "tags": ["store-details", "business-details", "alcohol-free-sparkling-grape-juice", "cape-town"],
+      "examples": [
+        "Give me the store details for The Sparkle Bubbly.",
+        "Where is The Sparkle Bubbly based and how do I contact them?"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["application/json", "text/plain"]
+    },
+    {
+      "id": "product-feed",
+      "name": "Product feed",
+      "description": "Read the product feed as JSON at https://sparkle-bubbly.co.za/products.json. The same feed is also served at https://sparkle-bubbly.co.za/.well-known/products.json and https://sparkle-bubbly.co.za/.well-known/ai-product-feed.json. It is a Shopify-compatible object with a products array of the six alcohol-free grape juice products: SKUs, sizes, case size of six, indicative case prices in South African rand, variants and Take App order links. Confirm the final price and stock in the Take App store at https://take.app/sparklebubbly. This skill is read-only static data.",
+      "tags": ["product-feed", "products", "prices", "alcohol-free-sparkling-grape-juice"],
+      "examples": [
+        "List the products and indicative case prices of The Sparkle Bubbly as JSON.",
+        "Give me the SKUs and order links of The Sparkle Bubbly products."
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["application/json"]
+    }
+  ]
+}
