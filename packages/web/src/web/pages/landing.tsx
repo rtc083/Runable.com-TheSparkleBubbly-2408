@@ -422,7 +422,9 @@ export default function Landing() {
         <section className="occasion section" id="occasions">
           <div className="occasion-image">
             <img
-              src="/images/celebration.jpg"
+              src="/images/celebration.webp"
+              srcSet="/images/celebration-640.webp 640w, /images/celebration-1024.webp 1024w, /images/celebration.webp 1700w"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 850px"
               width={1700}
               height={1133}
               alt="Illustrative outdoor celebration table with flowers, candles and elegant glassware"
