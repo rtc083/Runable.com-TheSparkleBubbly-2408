@@ -104,7 +104,7 @@ export const products = [
     size: "340 ml · Screw-cap bottle",
     price: 165,
     type: "portable",
-    image: "red-bottle.png",
+    image: "red-bottle.webp",
     width: 127,
     height: 463,
     tone: "pink",
@@ -125,7 +125,7 @@ export const products = [
     size: "300 ml · Aluminium can",
     price: 155,
     type: "portable",
-    image: "red-can.png",
+    image: "red-can.webp",
     width: 128,
     height: 331,
     tone: "rose",
@@ -159,6 +159,6 @@ export const faqs = [
   ],
   [
     "How should I serve sparkling grape juice?",
-    "Serve chilled in a flute or your favourite glass, and open cork-finished bottles carefully, pointing them away from people. Keep opened juice refrigerated and follow the storage instructions on each product label.",
+    "Serve chilled in the flute or your favourite glass, and open cork-finished bottles carefully, pointing them away from people. Keep opened juice refrigerated and follow the storage instructions on each product label.",
   ],
-];
+] ;
