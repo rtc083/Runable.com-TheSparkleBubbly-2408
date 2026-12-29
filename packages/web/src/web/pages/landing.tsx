@@ -98,7 +98,7 @@ export default function Landing() {
     setToast("A little sparkle, added to your bag.");
   }
   function addBundle(id: string, cases: number) {
-    setCart((c) => ({ ...c, [id]: Math.min(99, c[id] || 0 + cases) }));
+    setCart((c) => ({ ...c, [id]: Math.min(99, (c[id] || 0) + cases) }));
     setCopied(false);
     const p = products.find((x) => x.id === id);
     setToast(
