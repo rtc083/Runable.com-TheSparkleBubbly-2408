@@ -2,9 +2,9 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 
-// Builds compact WebP copies of selected public/ PNGs for the deployed site.
-// Sources stay in public/ as PNG masters; the build output gets only the WebP
-// file and the source PNG copy is removed from dist so it is never served.
+// Builds compact WebP copies of selected public/ images (PNG/JPEG masters).
+// Sources stay in public/ as masters; the build output gets only the WebP file
+// and the source copy is removed from dist so it is never served.
 // The dev server converts the same files on request.
 
 type Job = {
@@ -20,6 +20,11 @@ const JOBS: Job[] = [
   { source: "images/mcgregor-red.png", output: "images/mcgregor-red.webp", quality: 70 },
   { source: "images/mcgregor-white.png", output: "images/mcgregor-white.webp", quality: 70 },
   { source: "images/brand-logo.png", output: "images/brand-logo.webp", width: 400, quality: 75 },
+  { source: "images/red-bottle.png", output: "images/red-bottle.webp", quality: 90 },
+  { source: "images/red-can.png", output: "images/red-can.webp", quality: 90 },
+  { source: "images/celebration.jpg", output: "images/celebration.webp", quality: 85 },
+  { source: "images/celebration.jpg", output: "images/celebration-1024.webp", width: 1024, quality: 85 },
+  { source: "images/celebration.jpg", output: "images/celebration-640.webp", width: 640, quality: 85 },
 ];
 
 async function convert(publicDir: string, job: Job): Promise<Buffer> {
