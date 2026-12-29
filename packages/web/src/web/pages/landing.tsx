@@ -63,6 +63,19 @@ export default function Landing() {
   useEffect(() => {
     if (loaded) localStorage.setItem("sparkle-cart", JSON.stringify(cart));
   }, [cart, loaded]);
+  // The home page is pre-rendered and React then takes over the root. A link
+  // from another page that loads /#estimator scrolls before React mounts, and
+  // the fresh render puts the page back at the top. Scroll to the hash target
+  // again after mount so cross-page anchor links land on the right section.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    let id = hash;
+    try {
+      id = decodeURIComponent(hash);
+    } catch {}
+    document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, []);
   useEffect(() => {
     if (toast) {
       const timer = setTimeout(() => setToast(""), 3200);
@@ -85,7 +98,7 @@ export default function Landing() {
     setToast("A little sparkle, added to your bag.");
   }
   function addBundle(id: string, cases: number) {
-    setCart((c) => ({ ...c, [id]: Math.min(99, (c[id] || 0) + cases) }));
+    setCart((c) => ({ ...c, [id]: Math.min(99, c[id] || 0 + cases) }));
     setCopied(false);
     const p = products.find((x) => x.id === id);
     setToast(
