@@ -1,4 +1,4 @@
-name: Deploy Web
+name: Build Web
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -22,9 +22,3 @@ jobs:
 
       - name: Build web
         run: cd packages/web && bun run build
-
-      - name: Deploy to Cloudflare
-        working-directory: packages/web
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx wrangler deploy
