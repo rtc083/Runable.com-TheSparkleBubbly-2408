@@ -20,6 +20,8 @@ const VIDEO_EXT = /\.(mp4|webm|mov)$/i;
 const VIDEO_TRANSCODE_EXT = /\.(mp4|mov)$/i; // webm re-encode (vp8/vp9) is too slow — warn only
 
 const IMAGE_MIN_BYTES = 10 * 1024; // savings below this are noise
+// WebP files produced at high quality that must not be re-encoded here.
+const SKIP_OPTIMIZE = new Set(["images/red-bottle.webp", "images/red-can.webp"]);
 const IMAGE_MAX_DIMENSION = 2560; // downscale anything larger, preserving aspect ratio
 const VIDEO_WARN_BYTES = 10 * 1024 * 1024; // warn above this when transcoding isn't possible
 const MIN_SAVINGS = 0.1; // keep the original unless the result is ≥10% smaller
@@ -105,6 +107,9 @@ async function optimizeImage(
   cacheDir: string,
   logger: Logger,
 ): Promise<void> {
+  // WebP cutouts are produced at high quality by webpImagesPlugin; re-encoding
+  // them here would drop that quality, so leave them untouched.
+  if (SKIP_OPTIMIZE.has(rel)) return;
   const input = await fs.readFile(file);
   if (input.length < IMAGE_MIN_BYTES) return;
 
