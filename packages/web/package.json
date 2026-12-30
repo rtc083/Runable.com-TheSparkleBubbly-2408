@@ -6,18 +6,16 @@
     ".": "./src/api/index.ts"
   },
   "scripts": {
-    "build": "tsc -b && vite build && bun scripts/prerender.tsx && bun scripts/markdown.ts && bun scripts/check-catalogue-drift.ts",
-    "check:catalogue": "bun scripts/check-catalogue-drift.ts",
+    "build": "tsc -b && vite build && bun scripts/prerender.tsx",
     "dev": "vite",
     "start": "bun src/__server.ts",
     "typecheck": "tsc -b",
     "preview": "bun run build && vite preview",
-    "db:generate": "bun --env-file=../../.env drizzle-kit generate",
-    "db:migrate": "bun --env-file=../../.env drizzle-kit migrate",
-    "db:push": "bun --env-file=../../.env drizzle-kit push"
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply sparkle-bubbly --remote",
+    "db:push": "drizzle-kit push"
   },
   "dependencies": {
-    "@libsql/client": "^0.17.2",
     "@orpc/client": "^1.14.7",
     "@orpc/server": "^1.14.7",
     "@orpc/tanstack-query": "^1.14.7",

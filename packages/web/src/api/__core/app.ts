@@ -20,6 +20,8 @@ import { RPCHandler } from "@orpc/server/fetch";
 export interface RpcContext {
   /** Raw request headers — read cookies/authorization for auth. */
   headers: Headers;
+  /** Cloudflare D1 binding (raw). Present when running in the Worker. */
+  d1?: unknown;
 }
 
 /** Base procedure builder — chain .input()/.use()/.handler() off this. */
@@ -40,9 +42,10 @@ export function createApp(router: Router<Record<never, never>, RpcContext>) {
 
   const handler = new RPCHandler(router);
   app.use("/api/rpc/*", async (c, next) => {
+    const d1 = (c.env as { DB?: unknown } | undefined)?.DB;
     const { matched, response } = await handler.handle(c.req.raw, {
       prefix: "/api/rpc",
-      context: { headers: c.req.raw.headers },
+      context: { headers: c.req.raw.headers, d1 },
     });
     if (matched) return c.newResponse(response.body, response);
     await next();

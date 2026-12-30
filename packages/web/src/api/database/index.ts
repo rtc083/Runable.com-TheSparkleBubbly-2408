@@ -1,1 +1,1 @@
-export { db } from "./__client";
+export { createDb } from "./__client";

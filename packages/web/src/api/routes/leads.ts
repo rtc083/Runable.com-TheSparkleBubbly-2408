@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ORPCError } from "@orpc/server";
 import { base } from "../__core/app";
-import { db } from "../database";
+import { createDb } from "../database";
 import { subscribers, enquiries } from "../database/schema";
 
 const limits = new Map<string, { count: number; until: number }>();
@@ -25,6 +25,7 @@ export const leads = {
     .input(z.object({ email, consent: z.literal(true), website: z.string().max(0) }))
     .handler(async ({ input, context }) => {
       checkRate(context.headers);
+      const db = createDb(context.d1);
       await db
         .insert(subscribers)
         .values({ email: input.email, consent: true })
@@ -49,6 +50,7 @@ export const leads = {
     )
     .handler(async ({ input, context }) => {
       checkRate(context.headers);
+      const db = createDb(context.d1);
       await db
         .insert(enquiries)
         .values({
