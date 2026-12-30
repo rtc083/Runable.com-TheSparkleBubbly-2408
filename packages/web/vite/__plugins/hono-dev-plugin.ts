@@ -10,7 +10,10 @@ export default function honoDevPlugin(): Plugin {
         try {
           const request = await toWebRequest(req);
           const app = await loadApp(server);
-          const response = await app.fetch(request);
+          // Node has no Bun server: pass the socket peer address explicitly.
+          const response = await app.fetch(request, {
+            remoteAddress: req.socket.remoteAddress,
+          });
 
           res.statusCode = response.status;
           response.headers.forEach((value: string, key: string) => {
