@@ -7,6 +7,8 @@ import app from "./api";
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
+  // Cloudflare D1 binding (native SQLite). Set in wrangler.jsonc.
+  DB: unknown;
 }
 
 const API_PREFIX = "/api";
@@ -98,7 +100,8 @@ export default {
     if (isApiPath(url.pathname)) {
       // Cloudflare sets cf-connecting-ip on every request. Pass the loopback
       // address so the app treats Cloudflare as a trusted proxy and reads it.
-      return app.fetch(request, { remoteAddress: "127.0.0.1" });
+      // Forward the D1 binding so the API can store leads in the native DB.
+      return app.fetch(request, { remoteAddress: "127.0.0.1", DB: env.DB });
     }
     if (request.method !== "GET" && request.method !== "HEAD") {
       return env.ASSETS.fetch(request);

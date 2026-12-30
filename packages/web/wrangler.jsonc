@@ -32,5 +32,14 @@
       "/privacy-policy/"
     ]
   },
+  // Cloudflare D1 (native SQLite). Create the DB in the dashboard, then replace
+  // the database_id below with the real one before deploying.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sparkle-bubbly",
+      "database_id": "e5cefbfd-2291-487d-b9bd-fd0f5b802a8a"
+    }
+  ],
   "observability": { "enabled": true }
 }
