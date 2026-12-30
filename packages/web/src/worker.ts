@@ -1,9 +1,20 @@
 // Markdown content negotiation: pages that are requested with
 // `Accept: text/markdown` are served as Markdown. Browsers still get HTML.
 // The Markdown files are built from the pre-rendered pages at build time.
+// API requests (/api/*) go to the Hono app, which stores leads in the database.
+
+import app from "./api";
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
+  // Cloudflare D1 binding (native SQLite). Set in wrangler.jsonc.
+  DB: unknown;
+}
+
+const API_PREFIX = "/api";
+
+function isApiPath(pathname: string): boolean {
+  return pathname === API_PREFIX || pathname.startsWith(`${API_PREFIX}/`);
 }
 
 const PAGE_ROUTES = new Set([
@@ -85,10 +96,16 @@ function withVaryAccept(headers: Headers): void {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (isApiPath(url.pathname)) {
+      // Cloudflare sets cf-connecting-ip on every request. Pass the loopback
+      // address so the app treats Cloudflare as a trusted proxy and reads it.
+      // Forward the D1 binding so the API can store leads in the native DB.
+      return app.fetch(request, { remoteAddress: "127.0.0.1", DB: env.DB });
+    }
     if (request.method !== "GET" && request.method !== "HEAD") {
       return env.ASSETS.fetch(request);
     }
-    const url = new URL(request.url);
     const route = normalizeRoute(url.pathname);
     if (!PAGE_ROUTES.has(route)) return env.ASSETS.fetch(request);
 
