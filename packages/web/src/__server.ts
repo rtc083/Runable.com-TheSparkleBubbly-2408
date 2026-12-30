@@ -6,11 +6,12 @@ const indexPath = `${distDir}/index.html`;
 
 const server = Bun.serve({
   port,
-  async fetch(request) {
+  async fetch(request, server) {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith("/api")) {
-      return app.fetch(request);
+      // Pass the Bun server so Hono can read the real peer address via getConnInfo.
+      return app.fetch(request, server);
     }
 
     const filePath = getStaticFilePath(url.pathname);
